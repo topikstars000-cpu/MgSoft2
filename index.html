@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGSOFT — Приватный игровой софт, Спуферы и DMA | Оплата в ₽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            monoGlow: '0 8px 28px rgba(255, 255, 255, 0.16)',
+            monoSm: '0 4px 16px rgba(255, 255, 255, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .mono-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Custom Monochrome Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffffff;
+    }
+
+    /* ================= BUTTONS & MICRO-INTERACTIONS ================= */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background-color: #ffffff;
+      color: #000000;
+      transition: transform 0.28s var(--ease-smooth),
+                  box-shadow 0.28s var(--ease-smooth),
+                  background-color 0.22s var(--ease-smooth),
+                  opacity 0.22s var(--ease-smooth);
+      will-change: transform;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.06) 45%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(0, 0, 0, 0.04) 55%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      transition: left 0.55s var(--ease-smooth);
+      pointer-events: none;
+    }
+    .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.18);
+      background-color: #f4f4f5;
+    }
+    .btn-primary:hover:not(:disabled):not([aria-disabled="true"])::after {
+      left: 150%;
+    }
+    .btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+      transform: scale(0.97) translateY(0);
+      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary {
+      transition: transform 0.26s var(--ease-smooth),
+                  border-color 0.26s var(--ease-smooth),
+                  background-color 0.26s var(--ease-smooth),
+                  color 0.26s var(--ease-smooth),
+                  box-shadow 0.26s var(--ease-smooth);
+      will-change: transform;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      border-color: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.97) translateY(0);
+    }
+
+    .filter-pill {
+      transition: transform 0.24s var(--ease-smooth),
+                  background-color 0.24s var(--ease-smooth),
+                  border-color 0.24s var(--ease-smooth),
+                  color 0.24s var(--ease-smooth),
+                  box-shadow 0.24s var(--ease-smooth);
+    }
+    .filter-pill:hover {
+      transform: translateY(-1.5px);
+    }
+    .filter-pill:active {
+      transform: scale(0.97);
+    }
+
+    .tab-pill {
+      transition: transform 0.28s var(--ease-smooth),
+                  background-color 0.28s var(--ease-smooth),
+                  color 0.28s var(--ease-smooth),
+                  box-shadow 0.28s var(--ease-smooth);
+    }
+    .tab-pill:hover {
+      transform: translateY(-1px);
+    }
+    .tab-pill:active {
+      transform: scale(0.97);
+    }
+
+    .interactive-card {
+      transition: transform 0.32s var(--ease-smooth),
+                  border-color 0.32s var(--ease-smooth),
+                  box-shadow 0.32s var(--ease-smooth),
+                  background-color 0.32s var(--ease-smooth);
+    }
+    .interactive-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 32px -12px rgba(255, 255, 255, 0.14);
+    }
+    .interactive-card .card-art {
+      transition: transform 0.45s var(--ease-smooth), filter 0.45s var(--ease-smooth);
+    }
+    .interactive-card:hover .card-art {
+      transform: scale(1.04);
+      filter: brightness(1.15);
+    }
+
+    /* Monochrome Pulse Indicator */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.85); opacity: 0.22; }
+    }
+    .pulse-ring {
+      animation: pulseDot 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Smooth View Entrance */
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: viewFadeIn 0.32s var(--ease-smooth) forwards;
+    }
+
+    /* Modal & Drawer Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease-smooth);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.96) translateY(12px);
+      transition: opacity 0.28s var(--ease-smooth), transform 0.28s var(--ease-smooth);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s var(--ease-smooth);
+    }
+    .modal-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* FAQ Accordion Smooth Collapse */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s var(--ease-smooth);
+    }
+    .faq-content.is-open {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    /* Badge Pop Animation */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop {
+      animation: badgePop 0.32s var(--ease-smooth);
+    }
+
+    /* Toast Transitions */
+    .toast-box {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease-smooth), transform 0.26s var(--ease-smooth);
+    }
+    .toast-box.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased selection:bg-white selection:text-black overflow-x-hidden">
+
+  <!-- ================= TOP MONOCHROME PROMO BAR ================= -->
+  <div class="bg-white text-black text-xs sm:text-sm py-2 px-4 text-center relative z-40 border-b border-black/15">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="font-semibold tracking-tight">Скидка 10% на первый заказ по промокоду</span>
+      <button type="button" onclick="copyText('MGSOFT10', 'Промокод MGSOFT10 скопирован!')"
+        class="btn-secondary inline-flex items-center gap-1.5 bg-black hover:bg-neutral-800 text-white font-bold px-2.5 py-0.5 rounded-lg cursor-pointer border border-black">
+        <span>MGSOFT10</span>
+        <svg class="w-3.5 h-3.5 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+      </button>
+      <span class="text-neutral-700 hidden md:inline font-medium">— Оплата в ₽ через Telegram и поддержка 24/7</span>
+    </div>
+  </div>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-30 bg-black/90 backdrop-blur-xl border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 group shrink-0 cursor-pointer text-left">
+        <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-black text-sm tracking-tighter transition-transform duration-300 group-hover:scale-105">
+          MG
+        </div>
+        <div class="leading-none flex items-center font-display">
+          <span class="font-bold text-xl tracking-tight text-white">MG</span>
+          <span class="font-bold text-xl tracking-tight text-neutral-400">SOFT</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation & Section Switcher -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-neutral-400">
+        <button type="button" onclick="openHomeTab('games')" id="nav-home" class="hover:text-white transition cursor-pointer">GAMES</button>
+        <button type="button" onclick="openHomeTab('spoofers')" id="nav-spoofers" class="hover:text-white transition cursor-pointer">SPOOFERS</button>
+        <button type="button" onclick="openHomeTab('dma')" id="nav-dma" class="hover:text-white transition cursor-pointer">DMA</button>
+        <span class="text-white/15">|</span>
+        <button type="button" onclick="navigate('catalog')" id="nav-catalog" class="hover:text-white transition cursor-pointer">Все игры (43)</button>
+        <button type="button" onclick="scrollToHomeSection('faq')" class="hover:text-white transition cursor-pointer">FAQ</button>
+      </nav>
+
+      <!-- Live Search + Cart + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 flex-1 justify-end max-w-md relative">
+        <div id="searchContainer" class="relative flex-1 sm:max-w-[250px]">
+          <input id="headerSearch" type="text" autocomplete="off" placeholder="Поиск игр, спуферов, DMA..."
+            oninput="handleGlobalSearch(this.value)"
+            onfocus="handleSearchFocus()"
+            class="w-full bg-[#141414] border border-white/15 focus:border-white rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-neutral-500 outline-none transition" />
+          <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <button type="button" id="clearSearchBtn" onclick="clearGlobalSearch()" aria-label="Очистить поиск"
+            class="hidden absolute right-2.5 top-1.5 text-neutral-400 hover:text-white text-lg leading-none cursor-pointer">×</button>
+          <!-- Instant Search Dropdown -->
+          <div id="searchDropdown" class="hidden absolute left-0 right-0 top-12 bg-[#141414] border border-white/25 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[400px] overflow-y-auto"></div>
+        </div>
+
+        <button type="button" onclick="openCart()"
+          class="btn-primary relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold cursor-pointer shrink-0">
+          <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Корзина</span>
+          <span id="cartCountBadge" class="bg-black text-white text-xs font-bold px-1.5 py-0.5 rounded-md min-w-[20px] text-center">0</span>
+        </button>
+
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Меню"
+          class="lg:hidden btn-secondary w-9 h-9 rounded-xl bg-[#141414] border border-white/15 flex items-center justify-center text-white cursor-pointer shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#0C0C0C] px-4 py-3 space-y-1.5">
+      <button type="button" onclick="openHomeTab('games'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">GAMES (Популярные игры)</button>
+      <button type="button" onclick="openHomeTab('spoofers'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">SPOOFERS (Спуферы)</button>
+      <button type="button" onclick="openHomeTab('dma'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">DMA (Оборудование и прошивки)</button>
+      <button type="button" onclick="navigate('catalog'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">Все игры (43)</button>
+      <button type="button" onclick="scrollToHomeSection('faq'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">FAQ</button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN SPA VIEWPORT ================= -->
+  <main id="appView" class="min-h-[75vh]"></main>
+
+  <!-- ================= FOOTER & SUPPORT ================= -->
+  <footer id="footerSupport" class="border-t border-white/15 bg-[#0C0C0C] pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 mb-3 cursor-pointer">
+            <div class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center font-black text-xs">MG</div>
+            <span class="font-display font-bold text-lg text-white">MG<span class="text-neutral-400">SOFT</span></span>
+          </button>
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            Магазин приватного игрового софта, HWID-спуферов и DMA-оборудования MGSOFT. 43 игры, 107 продуктов и удобная оплата в рублях через Telegram.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Оплата в рублях (₽)</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/25 text-xs font-bold text-white">СБП (0%)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/15 text-xs font-semibold text-neutral-300">Карта РФ</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/15 text-xs font-semibold text-neutral-300">МИР</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/15 text-xs font-semibold text-neutral-300">ЮMoney</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Оплата и поддержка 24/7</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="https://t.me/mgsoft_support" target="_blank" rel="noopener noreferrer"
+              class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+              <span>Telegram @mgsoft_support</span>
+            </a>
+            <button type="button" onclick="copyText('@mgsoft_support', 'Юзернейм @mgsoft_support скопирован!')"
+              class="btn-secondary px-3.5 py-2 rounded-xl bg-[#141414] text-white border border-white/20 text-xs sm:text-sm font-semibold cursor-pointer">
+              Копировать TG
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>© 2026 MGSOFT. Все права защищены.</p>
+        <p>43 игры • 107 продуктов • 8 спуферов • 5 DMA • Администратор @mgsoft_support</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= PRODUCT DETAIL MODAL ================= -->
+  <div id="productModal" onclick="if(event.target===this) closeProductModal()"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="modal-panel bg-[#141414] border border-white/20 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button type="button" onclick="closeProductModal()" aria-label="Закрыть"
+        class="btn-secondary absolute top-4 right-4 w-9 h-9 rounded-xl bg-black/85 text-white border border-white/20 flex items-center justify-center cursor-pointer z-20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="productModalContent" class="p-6 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div id="cartOverlay" onclick="if(event.target===this) closeCart()"
+    class="modal-backdrop fixed inset-0 z-50 flex bg-black/85 backdrop-blur-sm justify-end">
+    <div class="drawer-panel bg-[#141414] border-l border-white/15 w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-white/15 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          Корзина MGSOFT
+          <span id="drawerCount" class="text-xs bg-white text-black font-bold px-2 py-0.5 rounded-md">0</span>
+        </h3>
+        <button type="button" onclick="closeCart()" aria-label="Закрыть корзину"
+          class="btn-secondary w-8 h-8 rounded-lg bg-white/10 text-white border border-white/15 flex items-center justify-center cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cartBody" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ================= TELEGRAM PAYMENT MODAL (OPENS AFTER CLICKING "ОПЛАТИТЬ") ================= -->
+  <div id="telegramPayModal" onclick="if(event.target===this) closeTelegramPayModal()"
+    class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div class="modal-panel bg-[#0C0C0C] border border-white/25 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-monoGlow relative">
+      <button type="button" onclick="closeTelegramPayModal()" aria-label="Закрыть окно оплаты"
+        class="btn-secondary absolute top-4 right-4 w-9 h-9 rounded-xl bg-[#141414] text-white border border-white/20 flex items-center justify-center cursor-pointer z-20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="telegramPayModalContent" class="p-6 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- ================= LIVE PURCHASE TOAST (BOTTOM-LEFT) ================= -->
+  <div id="purchaseToast" class="toast-box fixed bottom-4 left-4 z-40 max-w-xs sm:max-w-sm">
+    <div class="bg-[#141414]/95 backdrop-blur-md border border-white/25 rounded-2xl p-3.5 shadow-monoGlow flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="text-xs leading-relaxed pr-2">
+        <p id="purchaseToastText" class="text-neutral-200 font-medium"></p>
+        <p id="purchaseToastTime" class="text-neutral-500 mt-0.5"></p>
+      </div>
+      <button type="button" onclick="dismissPurchaseToast()" aria-label="Скрыть" class="text-neutral-500 hover:text-white transition cursor-pointer shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= SYSTEM TOAST (TOP-RIGHT) ================= -->
+  <div id="systemToast" class="toast-box fixed top-20 right-4 z-[70]">
+    <div class="bg-white text-black text-sm font-bold px-4 py-2.5 rounded-xl shadow-monoGlow flex items-center gap-2 border border-black/15">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      <span id="systemToastText"></span>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. COMPLETE DATASETS (43 GAMES, 107 PRODUCTS, 8 SPOOFERS, 5 DMA) =================
+    // Pricing formula: Math.round(usd * 90 * 1.5) === Math.round(usd * 135)
+    const RAW_GAMES = [
+      { id: 'fortnite', name: 'Fortnite', count: 4, usd: 3.99, featured: true, badge: 'Лидер продаж', genre: 'Выживание и BR', anticheat: 'EAC & BattlEye', client: 'Epic Games', motif: 'crown' },
+      { id: 'rob-run', name: 'ROB RUN', count: 2, usd: 2.99, featured: true, genre: 'Спорт и аркады', anticheat: 'Stealth Overlay', client: 'PC Client', motif: 'runner' },
+      { id: 'overwatch-2', name: 'Overwatch 2', count: 5, usd: 1.79, featured: true, genre: 'Шутеры', anticheat: 'Defense Matrix', client: 'Battle.net / Steam', motif: 'visor' },
+      { id: 'call-of-duty', name: 'Call Of Duty', count: 3, usd: 3.99, featured: true, genre: 'Шутеры', anticheat: 'Ricochet', client: 'Battle.net / Steam', motif: 'nvg' },
+      { id: 'rocket-league', name: 'Rocket League', count: 7, usd: 4.99, featured: true, genre: 'Спорт и аркады', anticheat: 'Safe Memory Read', client: 'Epic Games / Steam', motif: 'rocket' },
+      { id: 'chess', name: 'Chess', count: 1, usd: 1.99, featured: true, genre: 'Спорт и аркады', anticheat: 'Humanized Timing', client: 'Web / Desktop', motif: 'knight' },
+
+      { id: 'arc-raiders', name: 'ARC Raiders', count: 8, usd: 3.99, genre: 'Шутеры', anticheat: 'EAC Bypass', client: 'Steam / Epic', motif: 'mech' },
+      { id: 'arena-breakout', name: 'Arena Breakout: Infinite', count: 4, usd: 3.99, genre: 'Выживание и BR', anticheat: 'ACE Anti-Cheat', client: 'Official Launcher', motif: 'nvg' },
+      { id: 'wardogs', name: 'Wardogs', count: 6, usd: 2.35, genre: 'Шутеры', anticheat: 'Kernel Stealth', client: 'Steam', motif: 'crosshair' },
+      { id: 'pubg', name: 'PUBG: Battlegrounds', count: 5, usd: 2.99, genre: 'Выживание и BR', anticheat: 'BattlEye / Zakynthos', client: 'Steam', motif: 'helmet' },
+      { id: 'marvel-rivals', name: 'Marvel Rivals', count: 4, usd: 4.99, genre: 'Шутеры', anticheat: 'NetEase Shield', client: 'Steam / Epic', motif: 'shield' },
+      { id: 'osu', name: 'Osu!', count: 1, usd: 3.99, genre: 'Спорт и аркады', anticheat: 'Humanized Input', client: 'Osu! Client', motif: 'rhythm' },
+      { id: 'valorant', name: 'Valorant', count: 5, usd: 4.95, genre: 'Шутеры', anticheat: 'Riot Vanguard', client: 'Riot Client', motif: 'visor' },
+      { id: 'roblox', name: 'Roblox', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Byfron / Hyperion', client: 'Roblox Player', motif: 'cube' },
+      { id: 'rainbow-six', name: "Tom Clancy's Rainbow Six: Siege", count: 3, usd: 3.99, genre: 'Шутеры', anticheat: 'BattlEye', client: 'Ubisoft / Steam', motif: 'crosshair' },
+      { id: 'blood-strike', name: 'Blood Strike', count: 1, usd: 7.99, genre: 'Выживание и BR', anticheat: 'NetEase AC', client: 'PC Client', motif: 'crosshair' },
+      { id: 'rust', name: 'Rust', count: 5, usd: 4.99, genre: 'Выживание и BR', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'rad' },
+      { id: 'tarkov', name: 'Escape from Tarkov', count: 5, usd: 2.99, genre: 'Выживание и BR', anticheat: 'BattlEye', client: 'BSG Launcher', motif: 'nvg' },
+      { id: 'among-us', name: 'Among Us', count: 1, usd: 3.99, genre: 'Спорт и аркады', anticheat: 'Safe Internal', client: 'Steam / Epic', motif: 'crewmate' },
+      { id: 'tf2', name: 'Team Fortress 2', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'VAC Bypass', client: 'Steam', motif: 'crosshair' },
+      { id: 'delta-force', name: 'Delta Force', count: 2, usd: 3.99, genre: 'Шутеры', anticheat: 'ACE Anti-Cheat', client: 'Steam / Launcher', motif: 'nvg' },
+      { id: 'star-wars-bf2', name: 'Star Wars: Battlefront II', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'FairFight', client: 'EA App / Steam', motif: 'saber' },
+      { id: 'the-finals', name: 'The Finals', count: 2, usd: 4.99, genre: 'Шутеры', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'crown' },
+      { id: 'dbd', name: 'Dead by Daylight', count: 2, usd: 6.25, genre: 'Выживание и BR', anticheat: 'Easy Anti-Cheat', client: 'Steam / Epic', motif: 'skull' },
+      { id: 'squad', name: 'Squad', count: 2, usd: 2.99, genre: 'Шутеры', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'helmet' },
+      { id: 'brawlhalla', name: 'Brawlhalla', count: 2, usd: 8.99, genre: 'Спорт и аркады', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'shield' },
+      { id: 'bodycam', name: 'Bodycam', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'Kernel Stealth', client: 'Steam', motif: 'camera' },
+      { id: 'project-zomboid', name: 'Project Zomboid', count: 1, usd: 3.99, genre: 'Выживание и BR', anticheat: 'Safe Memory', client: 'Steam', motif: 'skull' },
+      { id: 'meccha-chameleon', name: 'Meccha Chameleon', count: 2, usd: 3.99, genre: 'Спорт и аркады', anticheat: 'External Overlay', client: 'Steam', motif: 'mech' },
+      { id: 'geoguessr', name: 'GeoGuessr', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Browser Extension', client: 'Chrome / Edge', motif: 'globe' },
+      { id: 'apex-legends', name: 'Apex Legends', count: 3, usd: 2.99, genre: 'Выживание и BR', anticheat: 'Easy Anti-Cheat', client: 'Steam / EA App', motif: 'visor' },
+      { id: 'fragpunk', name: 'FragPunk', count: 2, usd: 4.99, genre: 'Шутеры', anticheat: 'NetEase Shield', client: 'Steam', motif: 'crosshair' },
+      { id: 'minecraft', name: 'Minecraft', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Ghost Client', client: 'Java / Bedrock', motif: 'cube' },
+      { id: 'stalkercraft', name: 'StalkerCraft', count: 1, usd: 3.99, genre: 'Выживание и BR', anticheat: 'Custom Bypass', client: 'EXBO / Steam', motif: 'rad' },
+      { id: 'gta-5', name: 'GTA 5', count: 1, usd: 4.19, genre: 'Песочницы и прочие', anticheat: 'BattlEye Bypass', client: 'Steam / Epic / R*', motif: 'star' },
+      { id: 'battlefield', name: 'Battlefield', count: 3, usd: 3.99, genre: 'Шутеры', anticheat: 'EA Anticheat', client: 'EA App / Steam', motif: 'helmet' },
+      { id: 'l4d2', name: 'Left 4 Dead 2', count: 1, usd: 3.99, genre: 'Выживание и BR', anticheat: 'VAC Bypass', client: 'Steam', motif: 'skull' },
+      { id: 'ready-or-not', name: 'Ready or Not', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'Safe Internal', client: 'Steam', motif: 'nvg' },
+      { id: 'nba-2k27', name: 'NBA 2K27', count: 1, usd: 29.99, genre: 'Спорт и аркады', anticheat: 'Auto-Green Timing', client: 'Steam', motif: 'basketball' },
+      { id: 'palworld', name: 'Palworld', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Safe Memory', client: 'Steam', motif: 'globe' },
+      { id: 'dayz', name: 'DayZ', count: 0, usd: 0, genre: 'Выживание и BR', anticheat: 'BattlEye', client: 'Steam', motif: 'skull' },
+      { id: 'rdr2', name: 'Red Dead Redemption 2', count: 2, usd: 9.99, genre: 'Песочницы и прочие', anticheat: 'Rockstar Bypass', client: 'Steam / R*', motif: 'star' },
+      { id: 'nba-2k26', name: 'NBA 2K26', count: 1, usd: 24.99, genre: 'Спорт и аркады', anticheat: 'Auto-Green Timing', client: 'Steam', motif: 'basketball' }
+    ];
+
+    const GAMES = RAW_GAMES.map((g, idx) => ({
+      ...g,
+      popularityRank: idx + 1,
+      minPrice: g.usd > 0 ? Math.round(g.usd * 135) : 0
+    }));
+
+    function buildPrices(base) {
+      return {
+        '1 день': base,
+        '3 дня': Math.round((base * 2.15) / 5) * 5,
+        '7 дней': Math.round((base * 3.7) / 10) * 10,
+        '30 дней': Math.round((base * 7.4) / 10) * 10,
+        'Lifetime': Math.round((base * 18.5) / 10) * 10
+      };
+    }
+
+    const FORTNITE_CUSTOM = [
+      { name: 'MG Monarch', status: 'Undetected', rating: 5.0, sales: 1459, mult: 1.0, desc: 'Флагманское решение для Fortnite с плавным легит-аимботом, Vischeck, детальным ESP и умным фильтром лута.' },
+      { name: 'MG Unnamed Internal', status: 'Undetected', rating: 4.9, sales: 238, mult: 1.35, desc: 'Мощный Internal-пакет для рейтинговой игры: векторный Aimbot, pSilent, Triggerbot и стабильный FPS.' },
+      { name: 'MG HewHook', status: 'Undetected', rating: 4.9, sales: 62, mult: 1.85, desc: 'Приватная сборка с ограниченными слотами, встроенным HWID-спуфером и максимальной защитой против EAC.' },
+      { name: 'MG Ancient', status: 'On update', rating: 4.8, sales: 40, mult: 1.0, desc: 'Лёгкий внешний External-оверлей для спокойной игры на основном аккаунте с 2D-радаром и Stream Proof.' }
+    ];
+
+    const MG_SUFFIXES = ['External', 'Internal', 'Phantom', 'Apex', 'Kernel', 'Legit', 'Pro', 'Radar'];
+
+    const PRODUCTS = [];
+    GAMES.forEach((game, gIdx) => {
+      if (game.count === 0) return;
+
+      if (game.id === 'fortnite') {
+        FORTNITE_CUSTOM.forEach((fc, idx) => {
+          const base = idx === 0 || idx === 3 ? game.minPrice : Math.round(game.minPrice * fc.mult);
+          PRODUCTS.push({
+            id: `${game.id}-${idx}`,
+            kind: 'game',
+            gameId: game.id,
+            name: fc.name,
+            status: fc.status,
+            rating: fc.rating,
+            sales: fc.sales,
+            shortDesc: fc.desc,
+            prices: buildPrices(base),
+            features: {
+              'Aimbot': ['Легит-аимбот с проверкой видимости (Vischeck)', 'Предикт движения и сглаживание', 'Динамический FOV и выбор кости'],
+              'ESP': ['2D/Corner боксы, скелеты, HP и щиты', 'Отображение оружия и дистанции'],
+              'Misc': ['Умный фильтр лута и 2D-радар', 'Полный Stream Proof (OBS / Discord)']
+            }
+          });
+        });
+      } else {
+        for (let i = 0; i < game.count; i++) {
+          const suffix = MG_SUFFIXES[i % MG_SUFFIXES.length];
+          const shortGame = game.name.split(':')[0].replace("Tom Clancy's ", '').split(' ')[0];
+          const name = `MG ${shortGame} ${suffix}`;
+          const base = i === 0 ? game.minPrice : Math.round(game.minPrice * (1 + i * 0.22));
+          const isUpdate = (gIdx + i) % 13 === 11;
+          const rating = Number((4.8 + ((gIdx + i) % 3) * 0.1).toFixed(1));
+          const sales = 65 + ((gIdx * 73 + i * 137) % 1240);
+
+          PRODUCTS.push({
+            id: `${game.id}-${i}`,
+            kind: 'game',
+            gameId: game.id,
+            name,
+            status: isUpdate ? 'On update' : 'Undetected',
+            rating: Math.min(5.0, rating),
+            sales,
+            shortDesc: `Приватное решение ${name} для ${game.name} с обходом ${game.anticheat}, высокой стабильностью FPS и полной скрытностью Stream Proof.`,
+            prices: buildPrices(base),
+            features: {
+              'Основное': [`Оптимизированный обход ${game.anticheat}`, 'Настраиваемые легит-параметры и плавность', 'Облачное сохранение конфигов'],
+              'Визуалы': ['Чистый ESP-оверлей без просадки FPS', 'Отображение ключевых целей и дистанции'],
+              'Защита': ['Индивидуальный шифрованный лоадер', 'Stream Proof (OBS / Discord / ShadowPlay)']
+            }
+          });
+        }
+      }
+    });
+
+    // ================= 8 SPOOFERS & 10 ANTICHEATS =================
+    const ANTICHEATS = ['ALL', 'EAC', 'VANGUARD', 'BATTLEYE', 'ACE', 'RICOCHET', 'EA JAVELIN', 'NETEASE', 'FIVEM', 'VAC'];
+
+    const SPOOFERS = [
+      {
+        id: 'spoofer-saturn-vanguard',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [Vanguard]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 10,
+        salesLabel: '10 продаж',
+        anticheats: ['VANGUARD'],
+        motif: 'saturn',
+        shortDesc: 'Специализированный HWID-спуфер с обходом TPM 2.0, HVCI и Secure Boot для Riot Vanguard.',
+        prices: buildPrices(2024),
+        features: {
+          'Подмена HWID': ['Обход TPM 2.0, HVCI и Secure Boot', 'Подмена SMBIOS, дисков, GPU и MAC-адреса', 'Поддержка Windows 10 и Windows 11'],
+          'Очистка': ['Глубокий клинер трассировщиков Riot Vanguard', 'Автоматическая очистка реестра и логов'],
+          'Защита': ['Безопасный Kernel-драйвер (Ring 0)', 'Поддержка 24/7 при первичной настройке']
+        }
+      },
+      {
+        id: 'spoofer-saturn-javelin',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [EA Javelin]',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 0,
+        salesLabel: 'Новинка',
+        anticheats: ['EA JAVELIN'],
+        motif: 'saturn',
+        shortDesc: 'Безопасная подмена серийных номеров материнской платы, дисков и MAC-адреса под античит EA Javelin.',
+        prices: buildPrices(1349),
+        features: {
+          'Подмена HWID': ['Полный спуфинг материнской платы и NVMe/SSD', 'Обход аппаратных банов EA App / Steam'],
+          'Очистка': ['Удаление кэша и токенов EA Javelin', 'Сброс сетевых идентификаторов'],
+          'Защита': ['Не требует переустановки Windows', 'Стабильная работа без синих экранов']
+        }
+      },
+      {
+        id: 'spoofer-saturn-befivem',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [BE & FiveM]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 7,
+        salesLabel: '7 продаж',
+        anticheats: ['BATTLEYE', 'FIVEM'],
+        motif: 'saturn',
+        shortDesc: 'Мгновенное снятие HWID-банов и очистка токенов для BattlEye и серверов FiveM / CFX.',
+        prices: buildPrices(674),
+        features: {
+          'Подмена HWID': ['Мгновенная подмена серийников для BattlEye', 'Полный анбан на серверах FiveM / CFX'],
+          'Очистка': ['Удаление токенов Discord, Xbox и Rockstar', 'Встроенный клинер следов FiveM'],
+          'Защита': ['Запуск в один клик за 30 секунд', 'Совместим с любыми материнскими платами']
+        }
+      },
+      {
+        id: 'spoofer-reported-lol',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG reported.lol',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 69,
+        salesLabel: '69 продаж',
+        anticheats: ['EAC', 'BATTLEYE', 'VANGUARD', 'RICOCHET', 'VAC'],
+        motif: 'shield',
+        shortDesc: 'Премиальный универсальный перманентный HWID-спуфер с поддержкой ключевых античитов и автоматической очисткой следов.',
+        prices: buildPrices(3954),
+        features: {
+          'Универсальность': ['Поддержка EAC, BattlEye, Vanguard, Ricochet, VAC', 'Перманентная и временная подмена на выбор'],
+          'Очистка': ['Автоматический мульти-клинер для всех игр', 'Обновление серийников BIOS без прошивки'],
+          'Защита': ['Приватные драйверы с регулярным обновлением', 'Приоритетная поддержка 24/7']
+        }
+      },
+      {
+        id: 'spoofer-saturn-ace',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [ACE]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 3,
+        salesLabel: '3 продажи',
+        anticheats: ['ACE'],
+        motif: 'saturn',
+        shortDesc: 'Специализированный обход аппаратных блокировок Anti-Cheat Expert (Arena Breakout: Infinite, Delta Force).',
+        prices: buildPrices(1079),
+        features: {
+          'Подмена HWID': ['Точечный обход Anti-Cheat Expert (ACE)', 'Подмена дисков, RAM, CPU и сетевой карты'],
+          'Очистка': ['Полное удаление логов лаунчера и ACE', 'Сброс аппаратных идентификаторов'],
+          'Защита': ['Низкий риск повторной блокировки', 'Быстрая выдача через @mgsoft_support']
+        }
+      },
+      {
+        id: 'spoofer-titanx',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG TitanX',
+        status: 'On update',
+        rating: 4.8,
+        sales: 156,
+        salesLabel: '156 продаж',
+        anticheats: ['EAC', 'BATTLEYE', 'NETEASE', 'VAC'],
+        motif: 'chip',
+        shortDesc: 'Популярный временный спуфер с глубоким клинером реестра и трассировщиков античита.',
+        prices: buildPrices(404),
+        features: {
+          'Подмена HWID': ['Временная подмена до перезагрузки ПК', 'Поддержка EAC, BattlEye, NetEase, VAC'],
+          'Очистка': ['Глубокий клинер реестра и временных файлов', 'Сброс MAC и ARP-таблиц'],
+          'Защита': ['Безопасно для системных файлов Windows', 'Подписка замораживается на время обновления']
+        }
+      },
+      {
+        id: 'spoofer-bullet',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Bullet',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 32,
+        salesLabel: '32 продажи',
+        anticheats: ['EAC', 'BATTLEYE', 'RICOCHET', 'FIVEM'],
+        motif: 'crosshair',
+        shortDesc: 'Лёгкий и быстрый HWID-спуфер в один клик с рейтингом 5.0 и стабильной работой на Windows 10/11.',
+        prices: buildPrices(459),
+        features: {
+          'Подмена HWID': ['Запуск в один клик без сложных настроек', 'Стабильный обход EAC, BattlEye, Ricochet, FiveM'],
+          'Очистка': ['Быстрая очистка трассировщиков за 10 сек', 'Автоматический бэкап исходных данных'],
+          'Защита': ['Рейтинг 5.0 по отзывам покупателей', 'Полная совместимость с Win 10/11']
+        }
+      },
+      {
+        id: 'spoofer-saturn-eac',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [EAC]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 71,
+        salesLabel: '71 продажа',
+        anticheats: ['EAC'],
+        motif: 'saturn',
+        shortDesc: 'Проверенный спуфер для Easy Anti-Cheat (Fortnite, Rust, Apex Legends, ARC Raiders) без переустановки Windows.',
+        prices: buildPrices(1349),
+        features: {
+          'Подмена HWID': ['Полный обход Easy Anti-Cheat (EAC)', 'Работает в Fortnite, Rust, Apex, ARC Raiders'],
+          'Очистка': ['Удаление следов Epic Games и Steam', 'Не требует переустановки Windows'],
+          'Защита': ['Проверенная стабильность на Win 10/11', 'Мгновенная выдача заказа 24/7']
+        }
+      }
+    ];
+
+    // ================= 5 DMA PRODUCTS =================
+    const DMA_PRODUCTS = [
+      {
+        id: 'dma-75t-card',
+        kind: 'dma',
+        dmaCategory: 'Платы',
+        categoryLabel: 'DMA Плата',
+        name: 'MG DMA 75T Card',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 61,
+        salesLabel: '61 продажа',
+        motif: 'chip',
+        shortDesc: 'Высокоскоростная DMA-плата на базе Xilinx Artix-7 75T с интерфейсом USB-C 3.2 Gen2 и встроенным выключателем.',
+        prices: { '1 шт.': 21600, 'Плата + 1:1 Прошивка': 34500 },
+        features: {
+          'Железо': ['Чип Xilinx Artix-7 XC7A75T', 'Высокая скорость чтения памяти по USB-C'],
+          'Комплектация': ['Плата 75T, кабель USB-C, радиатор охлаждения', 'Предварительная проверка на стенде'],
+          'Доставка': ['Быстрая доставка по РФ (СДЭК)', 'Помощь с установкой в ПК']
+        }
+      },
+      {
+        id: 'dma-custom-fw',
+        kind: 'dma',
+        dmaCategory: 'Прошивки',
+        categoryLabel: 'DMA Прошивка',
+        name: 'MG Custom Firmware 1:1',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 94,
+        salesLabel: '94 продажи',
+        motif: 'saturn',
+        shortDesc: 'Индивидуальная 1:1 приватная прошивка под FPGA 35T/75T с уникальным PCIe-профилем и обходом EAC, BattlEye и Vanguard.',
+        prices: { 'Лицензия 1:1': 14850, '1:1 + Vanguard': 21900 },
+        features: {
+          'Прошивка': ['Уникальная 1:1 компиляция под вашу карту', 'Полная эмуляция реального PCIe-устройства'],
+          'Совместимость': ['Поддержка карт 35T / 75T', 'Обход EAC, BattlEye, ACE и Vanguard'],
+          'Сервис': ['Удалённая прошивка через специалиста', 'Гарантия замены при детекте']
+        }
+      },
+      {
+        id: 'dma-kmbox-net',
+        kind: 'dma',
+        dmaCategory: 'Аксессуары',
+        categoryLabel: 'KMBox',
+        name: 'MG KMBox Net',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 112,
+        salesLabel: '112 продаж',
+        motif: 'fuser',
+        shortDesc: 'Аппаратный контроллер мыши нового поколения с подключением по локальной сети для легитного DMA-аимбота.',
+        prices: { '1 шт.': 5400 },
+        features: {
+          'Управление': ['Подключение по Ethernet (минимальный пинг)', 'Аппаратная имитация движений мыши'],
+          'Совместимость': ['Работает со всеми популярными DMA-софтами', 'Поддержка мышек до 8000 Hz'],
+          'Безопасность': ['Не использует COM-порты', 'Полная скрытность от античитов']
+        }
+      },
+      {
+        id: 'dma-fuser-4k',
+        kind: 'dma',
+        dmaCategory: 'Аксессуары',
+        categoryLabel: 'DMA Фьюзер',
+        name: 'MG Fuser 4K 144Hz',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 48,
+        salesLabel: '48 продаж',
+        motif: 'fuser',
+        shortDesc: 'HDMI/DP видео-фьюзер для наложения ESP со второго ПК прямо на основной монитор без задержки (до 4K 144Hz / 2K 240Hz).',
+        prices: { '1 шт.': 17550 },
+        features: {
+          'Видео': ['Поддержка 4K @ 144Hz и 2K @ 240Hz', 'Нулевая задержка ввода (0 ms)'],
+          'Безопасность': ['Полный аппаратный Stream Proof', 'Чистый захват экрана на основном ПК'],
+          'Управление': ['Кнопки регулировки прозрачности на корпусе', 'Алюминиевый корпус с охлаждением']
+        }
+      },
+      {
+        id: 'dma-starter-bundle',
+        kind: 'dma',
+        dmaCategory: 'Платы',
+        categoryLabel: 'DMA Комплект',
+        name: 'MG DMA Starter Bundle',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 29,
+        salesLabel: '29 продаж',
+        motif: 'bundle',
+        shortDesc: 'Готовый комплект «под ключ»: DMA 75T Card, Fuser 4K 144Hz, KMBox Net и индивидуальная 1:1 прошивка с удалённой настройкой.',
+        prices: { 'Полный комплект': 49950 },
+        features: {
+          'В комплекте': ['MG DMA 75T Card + MG Fuser 4K 144Hz', 'MG KMBox Net + MG Custom Firmware 1:1'],
+          'Выгода': ['Экономия 9 450 ₽ по сравнению с покупкой отдельно', 'Все необходимые кабели в комплекте'],
+          'Поддержка': ['Полная удалённая настройка «под ключ»', 'VIP-поддержка в Telegram @mgsoft_support']
+        }
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Безопасно ли использовать приватный софт MGSOFT на основном аккаунте?',
+        a: 'Приватные сборки имеют ограниченное число слотов, индивидуальное шифрование лоадера и оперативно обновляются после каждого патча. Проверяйте статус Undetected перед запуском и используйте плавные легит-настройки.'
+      },
+      {
+        q: 'Как происходит оплата в рублях и получение товара?',
+        a: 'После нажатия кнопки «Оплатить» в корзине открывается окно с вашим номером заказа #MG-XXXXX и переходом в чат Telegram к администратору @mgsoft_support. Администратор отправит реквизиты (СБП 0%, карта РФ или ЮMoney) и сразу после перевода выдаст ключ и инструкцию.'
+      },
+      {
+        q: 'Снижается ли FPS и видно ли меню на записи OBS / Discord?',
+        a: 'Все продукты в каталоге MGSOFT оптимизированы под современные ПК и сохраняют стабильный FPS. Технология Stream Proof полностью скрывает оверлей на трансляциях и записях.'
+      },
+      {
+        q: 'Что будет при обновлении игры или если софт не запустится?',
+        a: 'После патча статус продукта временно меняется на On update, а время вашей подписки замораживается. Если возникнут трудности, администратор @mgsoft_support поможет с настройкой или бесплатно заменит ключ.'
+      }
+    ];
+
+    const LIVE_PURCHASES = [
+      { city: 'Москвы', product: 'MG Monarch (Fortnite)', time: '2 мин. назад' },
+      { city: 'Санкт-Петербурга', product: 'MG Saturn [EAC] (Spoofer)', time: '3 мин. назад' },
+      { city: 'Казани', product: 'MG reported.lol (Spoofer)', time: '5 мин. назад' },
+      { city: 'Екатеринбурга', product: 'MG Custom Firmware 1:1 (DMA)', time: '7 мин. назад' },
+      { city: 'Новосибирска', product: 'MG Bullet (Spoofer)', time: '10 мин. назад' },
+      { city: 'Краснодара', product: 'MG Chess External (Chess)', time: '12 мин. назад' }
+    ];
+
+    function getAllProducts() {
+      return [...PRODUCTS, ...SPOOFERS, ...DMA_PRODUCTS];
+    }
+
+    // ================= 2. MONOCHROME SVG ARTWORK RENDERER =================
+    function getMotifSvg(motif) {
+      switch (motif) {
+        case 'saturn':
+          return `
+            <circle cx="200" cy="90" r="32" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2"/>
+            <ellipse cx="200" cy="90" rx="74" ry="20" transform="rotate(-16 200 90)" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+            <ellipse cx="200" cy="90" rx="58" ry="14" transform="rotate(-16 200 90)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+            <circle cx="258" cy="70" r="3.5" fill="#FFFFFF"/>`;
+        case 'chip':
+          return `
+            <rect x="166" y="56" width="68" height="68" rx="10" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="182" y="72" width="36" height="36" rx="5" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M180 42V56M200 42V56M220 42V56M180 124V138M200 124V138M220 124V138M152 74H166M152 90H166M152 106H166M234 74H248M234 90H248M234 106H248" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'fuser':
+          return `
+            <rect x="136" y="64" width="128" height="52" rx="10" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="154" y1="90" x2="188" y2="90" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="212" cy="90" r="7" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="236" cy="90" r="7" fill="#FFFFFF"/>
+            <path d="M98 90H136M264 90H302" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+        case 'bundle':
+          return `
+            <rect x="148" y="50" width="104" height="80" rx="12" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M174 78L200 64L226 78V102L200 116L174 102V78Z" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="200" cy="90" r="4" fill="#FFFFFF"/>`;
+        case 'crown':
+          return `
+            <circle cx="200" cy="90" r="54" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="5 5"/>
+            <path d="M170 108L165 76L185 90L200 66L215 90L235 76L230 108H170Z" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="172" y1="116" x2="228" y2="116" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="200" cy="58" r="2.5" fill="#FFFFFF"/>`;
+        case 'runner':
+          return `
+            <line x1="35" y1="68" x2="128" y2="68" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+            <line x1="55" y1="90" x2="138" y2="90" stroke="rgba(255,255,255,0.34)" stroke-width="1.6"/>
+            <line x1="30" y1="112" x2="118" y2="112" stroke="rgba(255,255,255,0.18)" stroke-width="1.3"/>
+            <path d="M200 44L240 67V113L200 136L160 113V67L200 44Z" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M188 86L205 78L216 96L200 112" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+        case 'visor':
+          return `
+            <circle cx="200" cy="90" r="60" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M150 54A60 60 0 0 1 250 54" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M148 76L168 62H232L252 76L238 114L200 132L162 114L148 76Z" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M168 84H232L222 97H178L168 84Z" fill="#FFFFFF"/>`;
+        case 'nvg':
+          return `
+            <path d="M162 98C162 68 176 52 200 52C224 52 238 68 238 98V114H224V100H176V114H162V98Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="187" cy="86" r="9" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="213" cy="86" r="9" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="187" cy="86" r="2.5" fill="#FFFFFF"/>
+            <circle cx="213" cy="86" r="2.5" fill="#FFFFFF"/>
+            <path d="M200 28V44M200 126V142M126 86H150M250 86H274" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/>`;
+        case 'rocket':
+          return `
+            <line x1="35" y1="132" x2="365" y2="132" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+            <path d="M45 108L130 108M65 116L135 116" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M138 118L150 94L188 86L224 98L238 118H138Z" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="160" cy="120" r="10" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="216" cy="120" r="10" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="282" cy="76" r="25" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2"/>
+            <polygon points="282,63 293,71 289,84 275,84 271,71" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.18)"/>`;
+        case 'knight':
+          return `
+            <path d="M174 130H226V118H174V130Z" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M180 118L188 92L174 86L178 66L198 50L212 58L222 80L214 118H180Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="194" cy="68" r="2.2" fill="#FFFFFF"/>
+            <path d="M126 112L156 82M156 82H142M156 82V96" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"/>`;
+        case 'basketball':
+          return `
+            <circle cx="200" cy="90" r="46" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2.2"/>
+            <line x1="154" y1="90" x2="246" y2="90" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="200" y1="44" x2="200" y2="136" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M168 58C184 74 184 106 168 122" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M232 58C216 74 216 106 232 122" stroke="#FFFFFF" stroke-width="1.5"/>`;
+        case 'globe':
+          return `
+            <circle cx="200" cy="90" r="46" fill="rgba(255,255,255,0.05)" stroke="#FFFFFF" stroke-width="2"/>
+            <ellipse cx="200" cy="90" rx="22" ry="46" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+            <line x1="154" y1="90" x2="246" y2="90" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+            <path d="M200 50C210 50 218 58 218 68C218 81 200 98 200 98C200 98 182 81 182 68C182 58 190 50 200 50Z" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="68" r="4" fill="#FFFFFF"/>`;
+        case 'cube':
+          return `
+            <path d="M200 42L244 67V117L200 142L156 117V67L200 42Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M200 42V92M200 92L244 67M200 92L156 67" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+            <rect x="192" y="84" width="16" height="16" stroke="#FFFFFF" stroke-width="1.4" fill="#090909"/>`;
+        case 'skull':
+          return `
+            <path d="M170 86C170 64 182 50 200 50C218 50 230 64 230 86C230 98 224 106 218 110V124H182V110C176 106 170 98 170 86Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="188" cy="86" r="7" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="212" cy="86" r="7" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="194" y1="112" x2="194" y2="124" stroke="#FFFFFF" stroke-width="1.6"/>
+            <line x1="206" y1="112" x2="206" y2="124" stroke="#FFFFFF" stroke-width="1.6"/>`;
+        case 'mech':
+          return `
+            <polygon points="200,44 238,66 230,118 200,136 170,118 162,66" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="176" y1="84" x2="224" y2="84" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M140 72L162 82M260 72L238 82M145 108L168 102M255 108L232 102" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>`;
+        case 'saber':
+          return `
+            <line x1="138" y1="138" x2="256" y2="42" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="138" y1="138" x2="256" y2="42" stroke="rgba(255,255,255,0.28)" stroke-width="12" stroke-linecap="round"/>
+            <line x1="126" y1="148" x2="148" y2="130" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="200" cy="90" r="52" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 4"/>`;
+        case 'star':
+          return `
+            <polygon points="200,44 213,74 246,76 221,98 228,130 200,113 172,130 179,98 154,76 187,74" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="200" cy="90" r="56" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>`;
+        case 'rhythm':
+          return `
+            <circle cx="176" cy="94" r="32" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="176" cy="94" r="46" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <circle cx="236" cy="78" r="22" fill="rgba(255,255,255,0.05)" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="171" y="99" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="bold">1</text>
+            <text x="232" y="83" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="bold">2</text>`;
+        case 'crewmate':
+          return `
+            <path d="M174 80C174 62 184 52 200 52C216 52 226 62 226 80V128H210V114H190V128H174V80Z" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="190" y="68" width="32" height="18" rx="9" fill="#FFFFFF"/>
+            <rect x="162" y="76" width="12" height="34" rx="5" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="1.8"/>`;
+        case 'shield':
+          return `
+            <path d="M200 44L238 60V92C238 114 221 128 200 138C179 128 162 114 162 92V60L200 44Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="200" y1="60" x2="200" y2="122" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="176" y1="86" x2="224" y2="86" stroke="#FFFFFF" stroke-width="2"/>`;
+        case 'camera':
+          return `
+            <rect x="148" y="58" width="104" height="68" rx="10" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="92" r="20" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="92" r="8" fill="#FFFFFF"/>
+            <circle cx="236" cy="72" r="3.5" fill="#FFFFFF"/>
+            <text x="156" y="74" fill="rgba(255,255,255,0.6)" font-family="monospace" font-size="9">REC</text>`;
+        case 'rad':
+          return `
+            <circle cx="200" cy="90" r="44" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            <circle cx="200" cy="90" r="9" fill="#FFFFFF"/>
+            <path d="M200 90L180 56A40 40 0 0 1 220 56Z" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M200 90L236 96A40 40 0 0 1 218 126Z" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M200 90L164 96A40 40 0 0 0 182 126Z" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.5"/>`;
+        case 'helmet':
+          return `
+            <path d="M164 96C164 68 178 52 200 52C222 52 236 68 236 96V124H164V96Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="174" y="84" width="52" height="14" rx="2" fill="#FFFFFF"/>
+            <line x1="154" y1="92" x2="246" y2="92" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>`;
+        default:
+          return `
+            <circle cx="200" cy="90" r="44" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="200" cy="90" r="22" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="200" y1="32" x2="200" y2="62" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="200" y1="118" x2="200" y2="148" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="142" y1="90" x2="172" y2="90" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="228" y1="90" x2="258" y2="90" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="90" r="3" fill="#FFFFFF"/>`;
+      }
+    }
+
+    let svgCounter = 0;
+    function getSpecialArtwork(motif, uniqueKey) {
+      const pid = `pat-${uniqueKey}-${++svgCounter}`;
+      return `
+        <svg viewBox="0 0 400 180" class="card-art w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="${pid}" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="rad-${pid}" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.10)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="180" fill="#090909"/>
+          <rect width="400" height="180" fill="url(#${pid})"/>
+          <rect width="400" height="180" fill="url(#rad-${pid})"/>
+          <path d="M18 30V18H30M382 30V18H370M18 150V162H30M382 150V162H370" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+          ${getMotifSvg(motif)}
+        </svg>`;
+    }
+
+    function getGameArtwork(gameId) {
+      const game = GAMES.find(g => g.id === gameId) || GAMES[0];
+      return getSpecialArtwork(game.motif, game.id);
+    }
+
+    // ================= 3. APPLICATION STATE & HELPERS =================
+    const state = {
+      view: 'home',              // 'home' | 'catalog' | 'category'
+      homeTab: 'games',          // 'games' | 'spoofers' | 'dma'
+      activeAnticheat: 'ALL',
+      dmaFilter: 'Все',
+      activeGameId: 'fortnite',
+      genreFilter: 'Все',
+      catalogSort: 'popular',    // 'popular' | 'price-asc' | 'price-desc' | 'alpha'
+      catalogInlineQuery: '',
+      statusFilter: 'Все',
+      cart: [],
+      promoApplied: false,
+      promoCode: '',
+      paymentMethod: 'sbp',      // 'sbp' | 'card' | 'yoomoney'
+      contact: '',
+      lastOrderNumber: '',
+      lastOrderItems: [],
+      lastOrderTotal: 0,
+      lastPaymentLabel: '',
+      orderConfirmInput: ''
+    };
+
+    let activeModalProduct = null;
+    let activeModalPlan = '';
+    let activeModalTab = 'features';
+    let systemToastTimer = null;
+    let purchaseToastTimer = null;
+    let purchaseIdx = 0;
+
+    function formatRub(amount) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(amount)) + ' ₽';
+    }
+
+    function pluralProducts(n) {
+      if (n === 0) return 'Скоро';
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} продукт`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} продукта`;
+      return `${n} продуктов`;
+    }
+
+    function generateOrderNumber() {
+      const num = Math.floor(10000 + Math.random() * 90000);
+      return `#MG-${num}`;
+    }
+
+    function paymentMethodLabel(method) {
+      if (method === 'sbp') return 'СБП (0%)';
+      if (method === 'card') return 'Карта РФ';
+      return 'ЮMoney';
+    }
+
+    function copyText(text, message = 'Скопировано!') {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showSystemToast(message);
+        } catch (e) {
+          showSystemToast('Не удалось скопировать');
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showSystemToast(message);
+        }).catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function showSystemToast(msg) {
+      const toast = document.getElementById('systemToast');
+      const text = document.getElementById('systemToastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(systemToastTimer);
+      systemToastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 2600);
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobileMenu');
+      if (!menu) return;
+      if (typeof force === 'boolean') {
+        menu.classList.toggle('hidden', !force);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function syncBodyScroll() {
+      const pModal = document.getElementById('productModal');
+      const cOverlay = document.getElementById('cartOverlay');
+      const tgModal = document.getElementById('telegramPayModal');
+      const anyOpen =
+        (pModal && pModal.classList.contains('is-open')) ||
+        (cOverlay && cOverlay.classList.contains('is-open')) ||
+        (tgModal && tgModal.classList.contains('is-open'));
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    // ================= 4. NAVIGATION & ROUTING =================
+    function navigate(view, opts = {}) {
+      state.view = view;
+      if (opts.gameId) state.activeGameId = opts.gameId;
+      if (opts.homeTab) state.homeTab = opts.homeTab;
+      state.statusFilter = 'Все';
+      closeSearchDropdown();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHomeTab(tab) {
+      state.homeTab = tab;
+      if (state.view !== 'home') {
+        state.view = 'home';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        renderApp();
+        const switcher = document.getElementById('mainSwitcher');
+        if (switcher) switcher.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function openCategory(gameId) {
+      navigate('category', { gameId });
+    }
+
+    function scrollToHomeSection(sectionId) {
+      if (state.view !== 'home') {
+        state.view = 'home';
+        renderApp();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function updateNavHighlight() {
+      const ids = ['nav-home', 'nav-catalog', 'nav-spoofers', 'nav-dma'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('text-white', 'font-bold');
+        el.classList.add('text-neutral-400');
+      });
+
+      let activeId = 'nav-home';
+      if (state.view === 'catalog' || state.view === 'category') activeId = 'nav-catalog';
+      else if (state.view === 'home' && state.homeTab === 'spoofers') activeId = 'nav-spoofers';
+      else if (state.view === 'home' && state.homeTab === 'dma') activeId = 'nav-dma';
+
+      const activeEl = document.getElementById(activeId);
+      if (activeEl) {
+        activeEl.classList.remove('text-neutral-400');
+        activeEl.classList.add('text-white', 'font-bold');
+      }
+    }
+
+    // ================= 5. LIVE GLOBAL SEARCH =================
+    function handleGlobalSearch(val) {
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !val.trim());
+      renderSearchDropdown(val);
+    }
+
+    function handleSearchFocus() {
+      const inp = document.getElementById('headerSearch');
+      if (inp && inp.value.trim()) {
+        renderSearchDropdown(inp.value);
+      }
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById('headerSearch');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (inp) inp.value = '';
+      if (clearBtn) clearBtn.classList.add('hidden');
+      closeSearchDropdown();
+    }
+
+    function closeSearchDropdown() {
+      const dd = document.getElementById('searchDropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+
+    function renderSearchDropdown(rawQuery) {
+      const dd = document.getElementById('searchDropdown');
+      if (!dd) return;
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) {
+        dd.classList.add('hidden');
+        return;
+      }
+
+      const matchedGames = GAMES.filter(g =>
+        g.name.toLowerCase().includes(q) ||
+        g.anticheat.toLowerCase().includes(q) ||
+        g.genre.toLowerCase().includes(q)
+      ).slice(0, 5);
+
+      const matchedSpoofers = SPOOFERS.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        s.anticheats.some(ac => ac.toLowerCase().includes(q))
+      ).slice(0, 4);
+
+      const matchedDma = DMA_PRODUCTS.filter(d =>
+        d.name.toLowerCase().includes(q) ||
+        d.dmaCategory.toLowerCase().includes(q)
+      ).slice(0, 3);
+
+      const matchedGameProducts = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q)
+      ).slice(0, 5);
+
+      const totalFound = matchedGames.length + matchedSpoofers.length + matchedDma.length + matchedGameProducts.length;
+
+      if (totalFound === 0) {
+        dd.innerHTML = `<div class="p-4 text-center text-xs text-neutral-400">Ничего не найдено по запросу «${rawQuery}»</div>`;
+        dd.classList.remove('hidden');
+        return;
+      }
+
+      let html = '';
+
+      if (matchedGames.length > 0) {
+        html += `<div class="px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500 bg-black/70 border-b border-white/10">Игры (${matchedGames.length})</div>`;
+        html += matchedGames.map(g => `
+          <button type="button" onclick="openCategory('${g.id}'); clearGlobalSearch();"
+            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/10 text-left transition cursor-pointer border-b border-white/5">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-white">${g.name}</div>
+              <div class="text-[11px] text-neutral-400">${pluralProducts(g.count)} • ${g.anticheat}</div>
+            </div>
+            <span class="text-xs font-bold text-white shrink-0">${g.count > 0 ? 'от ' + formatRub(g.minPrice) : 'Скоро'}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedSpoofers.length > 0) {
+        html += `<div class="px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500 bg-black/70 border-b border-white/10">Спуферы (${matchedSpoofers.length})</div>`;
+        html += matchedSpoofers.map(s => `
+          <button type="button" onclick="openProductModal('${s.id}'); closeSearchDropdown();"
+            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/10 text-left transition cursor-pointer border-b border-white/5">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-white">${s.name}</div>
+              <div class="text-[11px] text-neutral-400">${s.anticheats.join(', ')}</div>
+            </div>
+            <span class="text-xs font-bold text-white shrink-0">от ${formatRub(Object.values(s.prices)[0])}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedDma.length > 0) {
+        html += `<div class="px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500 bg-black/70 border-b border-white/10">DMA (${matchedDma.length})</div>`;
+        html += matchedDma.map(d => `
+          <button type="button" onclick="openProductModal('${d.id}'); closeSearchDropdown();"
+            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/10 text-left transition cursor-pointer border-b border-white/5">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-white">${d.name}</div>
+              <div class="text-[11px] text-neutral-400">${d.dmaCategory}</div>
+            </div>
+            <span class="text-xs font-bold text-white shrink-0">от ${formatRub(Object.values(d.prices)[0])}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedGameProducts.length > 0) {
+        html += `<div class="px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500 bg-black/70 border-b border-white/10">Продукты (${matchedGameProducts.length})</div>`;
+        html += matchedGameProducts.map(p => {
+          const g = GAMES.find(x => x.id === p.gameId);
+          return `
+            <button type="button" onclick="openProductModal('${p.id}'); closeSearchDropdown();"
+              class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/10 text-left transition cursor-pointer border-b border-white/5 last:border-b-0">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white">${p.name}</div>
+                <div class="text-[11px] text-neutral-400">${g ? g.name : ''} • ${p.status}</div>
+              </div>
+              <span class="text-xs font-bold text-white shrink-0">от ${formatRub(Object.values(p.prices)[0])}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      dd.innerHTML = html;
+      dd.classList.remove('hidden');
+    }
+
+    // ================= 6. REUSABLE CARD RENDERERS =================
+    function renderGameCard(game) {
+      const isComingSoon = game.count === 0;
+      return `
+        <div onclick="openCategory('${game.id}')"
+          class="interactive-card group bg-[#141414] border border-white/10 rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+          <div class="relative h-[142px] bg-[#090909] border-b border-white/10 overflow-hidden">
+            ${getGameArtwork(game.id)}
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/25"></div>
+            ${game.badge ? `
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-white text-black text-[11px] font-extrabold tracking-tight shadow-monoSm">
+                ${game.badge}
+              </span>
+            ` : ''}
+            <span class="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-md bg-black/80 border border-white/15 text-[10px] font-semibold text-neutral-300">
+              ${game.genre}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug group-hover:translate-x-0.5 transition-transform duration-300">${game.name}</h3>
+              <p class="text-xs text-neutral-400 mt-1">${pluralProducts(game.count)} • ${game.anticheat}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-white">${isComingSoon ? 'Скоро' : 'от ' + formatRub(game.minPrice)}</span>
+              <span class="text-xs font-bold text-neutral-300 group-hover:text-white inline-flex items-center gap-1 transition">
+                <span>Открыть</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProductCard(p) {
+      const isUndetected = p.status === 'Undetected';
+      const minPrice = Object.values(p.prices)[0];
+      const artHtml = p.gameId ? getGameArtwork(p.gameId) : getSpecialArtwork(p.motif || 'chip', p.id);
+      const salesText = p.salesLabel ? p.salesLabel : `${new Intl.NumberFormat('ru-RU').format(p.sales)} продаж`;
+
+      return `
+        <div class="interactive-card group bg-[#141414] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+          <div onclick="openProductModal('${p.id}')" class="relative h-[132px] bg-[#090909] border-b border-white/10 overflow-hidden cursor-pointer">
+            ${artHtml}
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/25"></div>
+            <div class="absolute top-3 left-3 z-10">
+              ${isUndetected
+                ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white text-black"><span class="w-1.5 h-1.5 rounded-full bg-black pulse-ring"></span>Undetected</span>`
+                : `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-neutral-900 text-neutral-400 border border-neutral-700"><span class="w-1.5 h-1.5 rounded-full bg-neutral-500"></span>On update</span>`
+              }
+            </div>
+            <span class="absolute bottom-2.5 right-3 z-10 text-[11px] font-bold text-white bg-black/80 px-2 py-0.5 rounded-md border border-white/15">
+              ★ ${p.rating.toFixed(1)}
+            </span>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <h3 onclick="openProductModal('${p.id}')" class="font-display text-base font-bold text-white cursor-pointer hover:underline leading-snug">${p.name}</h3>
+            </div>
+            <div class="text-[11px] text-neutral-500 mt-0.5">${salesText}</div>
+
+            ${p.anticheats ? `
+              <div class="flex flex-wrap gap-1 mt-2.5">
+                ${p.anticheats.slice(0, 3).map(ac => `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-black border border-white/15 text-neutral-300">${ac}</span>`).join('')}
+                ${p.anticheats.length > 3 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-black border border-white/15 text-neutral-400">+${p.anticheats.length - 3}</span>` : ''}
+              </div>
+            ` : ''}
+
+            <p class="text-xs text-neutral-400 mt-2.5 line-clamp-2 leading-relaxed flex-1">${p.shortDesc}</p>
+
+            <div class="mt-4 pt-3 border-t border-white/10">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-[11px] text-neutral-500">Цена от</span>
+                <span class="font-display text-lg font-bold text-white">${formatRub(minPrice)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="openProductModal('${p.id}')"
+                  class="btn-secondary py-2 px-2.5 rounded-xl bg-black border border-white/20 text-white text-xs font-bold cursor-pointer">
+                  Подробнее
+                </button>
+                <button type="button" onclick="quickAddToCart('${p.id}')" ${!isUndetected ? 'disabled' : ''}
+                  class="${isUndetected
+                    ? 'btn-primary py-2 px-2.5 rounded-xl text-xs font-bold cursor-pointer'
+                    : 'py-2 px-2.5 rounded-xl bg-neutral-900 text-neutral-500 border border-neutral-800 text-xs font-bold cursor-not-allowed'}">
+                  ${isUndetected ? 'В корзину' : 'Обновление'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= 7. VIEW 1: HOME =================
+    function setHomeTab(tab) {
+      state.homeTab = tab;
+      renderApp();
+    }
+    function setAnticheatFilter(ac) {
+      state.activeAnticheat = ac;
+      renderApp();
+    }
+    function setDmaFilter(cat) {
+      state.dmaFilter = cat;
+      renderApp();
+    }
+
+    function renderHomeView() {
+      const popularGames = GAMES.filter(g => g.featured);
+      const filteredSpoofers = state.activeAnticheat === 'ALL'
+        ? SPOOFERS
+        : SPOOFERS.filter(s => s.anticheats.includes(state.activeAnticheat));
+      const filteredDma = state.dmaFilter === 'Все'
+        ? DMA_PRODUCTS
+        : DMA_PRODUCTS.filter(d => d.dmaCategory === state.dmaFilter);
+
+      let tabContentHtml = '';
+
+      if (state.homeTab === 'games') {
+        tabContentHtml = `
+          <div class="fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Популярные категории</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Популярные игры</h2>
+              </div>
+              <button type="button" onclick="navigate('catalog')"
+                class="btn-secondary self-start sm:self-auto px-4 py-2 rounded-xl bg-[#141414] border border-white/20 text-xs font-bold text-white cursor-pointer">
+                Смотреть все 43 игры →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${popularGames.map(renderGameCard).join('')}
+            </div>
+
+            <div class="mt-9 text-center">
+              <button type="button" onclick="navigate('catalog')"
+                class="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold cursor-pointer">
+                <span>Посмотреть весь каталог игр (43)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.homeTab === 'spoofers') {
+        tabContentHtml = `
+          <div class="fade-in">
+            <!-- ANTICHEAT FILTER BOX -->
+            <div class="bg-[#0C0C0C] border border-white/15 rounded-3xl p-5 sm:p-6 mb-8 max-w-4xl mx-auto">
+              <div class="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span>ANTICHEAT</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                ${ANTICHEATS.map(ac => {
+                  const active = state.activeAnticheat === ac;
+                  return `
+                    <button type="button" onclick="setAnticheatFilter('${ac}')"
+                      class="filter-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide border cursor-pointer ${
+                        active
+                          ? 'bg-white text-black border-white shadow-monoSm'
+                          : 'bg-[#141414] text-neutral-300 border-white/10 hover:border-white/45 hover:text-white'
+                      }">
+                      <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-black' : 'bg-neutral-500'}"></span>
+                      <span>${ac}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-display text-2xl font-bold text-white">
+                HWID Спуферы <span class="text-neutral-500 text-lg">(${filteredSpoofers.length})</span>
+              </h2>
+              ${state.activeAnticheat !== 'ALL' ? `
+                <button type="button" onclick="setAnticheatFilter('ALL')" class="text-xs font-semibold text-neutral-400 hover:text-white transition cursor-pointer">
+                  Сбросить фильтр ×
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${filteredSpoofers.map(renderProductCard).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const dmaCats = ['Все', 'Платы', 'Прошивки', 'Аксессуары'];
+        tabContentHtml = `
+          <div class="fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Аппаратные решения</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">DMA Оборудование и Прошивки</h2>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${dmaCats.map(cat => `
+                  <button type="button" onclick="setDmaFilter('${cat}')"
+                    class="filter-pill px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer ${
+                      state.dmaFilter === cat
+                        ? 'bg-white text-black border-white shadow-monoSm'
+                        : 'bg-[#141414] text-neutral-300 border-white/15 hover:border-white/45 hover:text-white'
+                    }">
+                    ${cat}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${filteredDma.map(renderProductCard).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="fade-in">
+          <!-- HERO -->
+          <section class="relative mono-grid border-b border-white/10 bg-black pt-12 pb-14 sm:pt-16 sm:pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141414] border border-white/20 text-xs font-semibold text-neutral-200 mb-6">
+                <span class="w-2 h-2 rounded-full bg-white pulse-ring"></span>
+                <span>Undetected Status • Оплата в ₽ через Telegram (СБП / Карты РФ / ЮMoney)</span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
+                Приватный игровой софт <span class="text-neutral-400">MGSOFT</span>
+              </h1>
+              <p class="mt-4 text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                43 игры, 107 проверенных сборок, HWID-спуферы и DMA-оборудование. Максимальная безопасность, Stream Proof и поддержка 24/7 в Telegram.
+              </p>
+
+              <!-- 4 STATS CARDS -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-10 max-w-5xl mx-auto">
+                <div class="bg-[#0C0C0C] border border-white/15 rounded-2xl p-4 sm:p-5">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white">31 800+</div>
+                  <div class="text-xs text-neutral-400 mt-1">Посетителей в месяц</div>
+                </div>
+                <div class="bg-[#0C0C0C] border border-white/15 rounded-2xl p-4 sm:p-5">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white">29 900+</div>
+                  <div class="text-xs text-neutral-400 mt-1">Успешных продаж</div>
+                </div>
+                <div class="bg-[#0C0C0C] border border-white/15 rounded-2xl p-4 sm:p-5">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white">26 900+</div>
+                  <div class="text-xs text-neutral-400 mt-1">Решённых обращений</div>
+                </div>
+                <div class="bg-[#0C0C0C] border border-white/15 rounded-2xl p-4 sm:p-5">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white">1%</div>
+                  <div class="text-xs text-neutral-400 mt-1">Возвратов за всё время</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CENTRAL 3-TAB SWITCHER + CONTENT -->
+          <section class="py-12 sm:py-14 bg-[#0C0C0C]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div id="mainSwitcher" class="flex justify-center mb-10">
+                <div class="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-[#141414] border border-white/15 shadow-xl">
+                  <button type="button" onclick="setHomeTab('games')"
+                    class="tab-pill inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-extrabold tracking-wide uppercase cursor-pointer ${
+                      state.homeTab === 'games' ? 'bg-white text-black shadow-monoGlow' : 'text-neutral-400 hover:text-white'
+                    }">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>GAMES</span>
+                  </button>
+                  <button type="button" onclick="setHomeTab('spoofers')"
+                    class="tab-pill inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-extrabold tracking-wide uppercase cursor-pointer ${
+                      state.homeTab === 'spoofers' ? 'bg-white text-black shadow-monoGlow' : 'text-neutral-400 hover:text-white'
+                    }">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>SPOOFERS</span>
+                  </button>
+                  <button type="button" onclick="setHomeTab('dma')"
+                    class="tab-pill inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-extrabold tracking-wide uppercase cursor-pointer ${
+                      state.homeTab === 'dma' ? 'bg-white text-black shadow-monoGlow' : 'text-neutral-400 hover:text-white'
+                    }">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                    <span>DMA</span>
+                  </button>
+                </div>
+              </div>
+
+              ${tabContentHtml}
+            </div>
+          </section>
+
+          <!-- 3-STEP GUIDE -->
+          <section class="py-16 border-t border-white/10 bg-black">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Быстрый старт</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Как купить и запустить</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-[#141414] border border-white/10 rounded-2xl p-6">
+                  <div class="w-9 h-9 rounded-xl bg-white text-black font-black flex items-center justify-center mb-4">01</div>
+                  <h3 class="text-base font-bold text-white mb-2">Выбор товара в корзину</h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">Выберите игру, спуфер или DMA-комплект, подберите удобный тариф в рублях и добавьте в корзину.</p>
+                </div>
+                <div class="bg-[#141414] border border-white/10 rounded-2xl p-6">
+                  <div class="w-9 h-9 rounded-xl bg-white text-black font-black flex items-center justify-center mb-4">02</div>
+                  <h3 class="text-base font-bold text-white mb-2">Переход в чат Telegram</h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">Нажмите «Оплатить» в корзине — система сформирует номер заказа #MG-XXXXX и откроет окно перехода к администратору.</p>
+                </div>
+                <div class="bg-[#141414] border border-white/10 rounded-2xl p-6">
+                  <div class="w-9 h-9 rounded-xl bg-white text-black font-black flex items-center justify-center mb-4">03</div>
+                  <h3 class="text-base font-bold text-white mb-2">Оплата в ₽ и выдача ключа</h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">Отправьте номер заказа администратору @mgsoft_support, оплатите по реквизитам (СБП 0% / карта РФ) и получите ключ.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ ACCORDION -->
+          <section id="faq" class="py-16 border-t border-white/10 bg-[#0C0C0C]">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center mb-10">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Частые вопросы (FAQ)</h2>
+              </div>
+              <div class="space-y-3">
+                ${FAQS.map((item, i) => `
+                  <div class="bg-[#141414] border border-white/10 hover:border-white/30 rounded-2xl overflow-hidden transition">
+                    <button type="button" onclick="toggleFAQ(${i})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                      <span class="text-sm sm:text-base font-bold text-white">${item.q}</span>
+                      <svg id="faqIcon-${i}" class="w-5 h-5 text-white shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </button>
+                    <div id="faqAnswer-${i}" class="faq-content">
+                      <div class="faq-inner">
+                        <div class="px-5 pb-4 text-sm text-neutral-400 leading-relaxed border-t border-white/10 pt-3">
+                          ${item.a}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleFAQ(index) {
+      const content = document.getElementById(`faqAnswer-${index}`);
+      const icon = document.getElementById(`faqIcon-${index}`);
+      if (!content || !icon) return;
+      const isOpen = content.classList.toggle('is-open');
+      icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // ================= 8. VIEW 2: FULL GAMES CATALOG (43 GAMES) =================
+    function setGenreFilter(g) { state.genreFilter = g; renderApp(); }
+    function setCatalogSort(s) { state.catalogSort = s; renderApp(); }
+    function setCatalogInlineQuery(val) {
+      state.catalogInlineQuery = val;
+      renderCatalogGridOnly();
+    }
+    function resetCatalogFilters() {
+      state.genreFilter = 'Все';
+      state.catalogSort = 'popular';
+      state.catalogInlineQuery = '';
+      renderApp();
+    }
+
+    function getFilteredSortedGames() {
+      const q = state.catalogInlineQuery.trim().toLowerCase();
+      let list = GAMES.filter(g => {
+        const matchGenre = state.genreFilter === 'Все' || g.genre === state.genreFilter;
+        const matchQ = !q || g.name.toLowerCase().includes(q) || g.anticheat.toLowerCase().includes(q);
+        return matchGenre && matchQ;
+      });
+      if (state.catalogSort === 'price-asc') {
+        list.sort((a, b) => (a.minPrice || 999999) - (b.minPrice || 999999));
+      } else if (state.catalogSort === 'price-desc') {
+        list.sort((a, b) => b.minPrice - a.minPrice);
+      } else if (state.catalogSort === 'alpha') {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        list.sort((a, b) => a.popularityRank - b.popularityRank);
+      }
+      return list;
+    }
+
+    function renderCatalogGridOnly() {
+      const grid = document.getElementById('catalogGamesGrid');
+      if (!grid) return;
+      const list = getFilteredSortedGames();
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-[#141414] rounded-2xl border border-white/10">
+            <p class="text-lg font-bold text-white">Игры не найдены</p>
+            <button type="button" onclick="resetCatalogFilters()" class="btn-primary mt-4 px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Сбросить фильтры</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = list.map(renderGameCard).join('');
+      }
+    }
+
+    function renderCatalogView() {
+      const genres = ['Все', 'Шутеры', 'Выживание и BR', 'Спорт и аркады', 'Песочницы и прочие'];
+      const filteredGames = getFilteredSortedGames();
+
+      return `
+        <div class="fade-in bg-[#0C0C0C] pb-16">
+          <div class="border-b border-white/10 bg-black py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2 text-xs text-neutral-400 mb-3">
+                    <button type="button" onclick="navigate('home')" class="hover:text-white transition cursor-pointer">Главная</button>
+                    <span>/</span>
+                    <span class="text-white font-semibold">Все игры</span>
+                  </div>
+                  <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">Все игры — 43</h1>
+                  <p class="text-sm text-neutral-400 mt-1.5">107 приватных продуктов с обходом античитов и оплатой в рублях</p>
+                </div>
+
+                <div class="w-full md:w-72">
+                  <input type="text" value="${state.catalogInlineQuery}" oninput="setCatalogInlineQuery(this.value)"
+                    placeholder="Фильтр по названию игры..."
+                    class="w-full bg-[#141414] border border-white/15 focus:border-white rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7">
+              <div class="flex flex-wrap gap-2">
+                ${genres.map(gn => {
+                  const cnt = gn === 'Все' ? GAMES.length : GAMES.filter(x => x.genre === gn).length;
+                  const active = state.genreFilter === gn;
+                  return `
+                    <button type="button" onclick="setGenreFilter('${gn}')"
+                      class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer ${
+                        active ? 'bg-white text-black border-white shadow-monoSm' : 'bg-[#141414] text-neutral-300 border-white/15 hover:border-white/45 hover:text-white'
+                      }">
+                      ${gn} (${cnt})
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="flex items-center gap-2 self-start lg:self-auto">
+                <span class="text-xs text-neutral-500">Сортировка:</span>
+                <select onchange="setCatalogSort(this.value)"
+                  class="bg-[#141414] border border-white/15 focus:border-white text-white text-xs font-semibold rounded-xl px-3 py-2 outline-none cursor-pointer">
+                  <option value="popular" ${state.catalogSort === 'popular' ? 'selected' : ''}>Популярные</option>
+                  <option value="price-asc" ${state.catalogSort === 'price-asc' ? 'selected' : ''}>Сначала дешевле</option>
+                  <option value="price-desc" ${state.catalogSort === 'price-desc' ? 'selected' : ''}>Сначала дороже</option>
+                  <option value="alpha" ${state.catalogSort === 'alpha' ? 'selected' : ''}>По алфавиту</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="catalogGamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              ${filteredGames.length > 0 ? filteredGames.map(renderGameCard).join('') : `
+                <div class="col-span-full text-center py-16 bg-[#141414] rounded-2xl border border-white/10">
+                  <p class="text-lg font-bold text-white">Игры не найдены</p>
+                  <button type="button" onclick="resetCatalogFilters()" class="btn-primary mt-4 px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Сбросить фильтры</button>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= 9. VIEW 3: DEDICATED GAME CATEGORY PAGE =================
+    function setStatusFilter(st) { state.statusFilter = st; renderApp(); }
+
+    function renderCategoryView() {
+      const game = GAMES.find(g => g.id === state.activeGameId) || GAMES[0];
+      const allGameProducts = PRODUCTS.filter(p => p.gameId === game.id);
+      const filteredProducts = allGameProducts.filter(p => state.statusFilter === 'Все' || p.status === state.statusFilter);
+      const otherPopular = GAMES.filter(g => g.featured && g.id !== game.id).slice(0, 5);
+
+      return `
+        <div class="fade-in bg-[#0C0C0C] pb-16">
+          <div class="border-b border-white/10 bg-black">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-xs sm:text-sm text-neutral-400">
+                <button type="button" onclick="navigate('home')" class="hover:text-white transition cursor-pointer">Главная</button>
+                <span>/</span>
+                <button type="button" onclick="navigate('catalog')" class="hover:text-white transition cursor-pointer">Все игры</button>
+                <span>/</span>
+                <span class="text-white font-semibold">${game.name}</span>
+              </div>
+              <button type="button" onclick="navigate('catalog')"
+                class="btn-secondary inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141414] text-white border border-white/20 text-xs sm:text-sm font-bold cursor-pointer">
+                <span>← Назад к играм</span>
+              </button>
+            </div>
+          </div>
+
+          <section class="border-b border-white/10 bg-black py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-white/15 h-[200px] sm:h-[220px] bg-[#090909]">
+                  ${getGameArtwork(game.id)}
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-black text-xs font-bold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-black pulse-ring"></span>${game.count > 0 ? 'Undetected' : 'Скоро в каталоге'}
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-[#141414] border border-white/15 text-neutral-300 text-xs font-semibold">${game.anticheat}</span>
+                    <span class="px-3 py-1 rounded-full bg-[#141414] border border-white/15 text-neutral-400 text-xs font-semibold">${game.genre}</span>
+                  </div>
+
+                  <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">${game.name}</h1>
+                  <p class="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                    ${game.count > 0
+                      ? `Проверенный приватный софт для ${game.name} с обходом ${game.anticheat}, стабильным FPS, Stream Proof и оплатой в рублях.`
+                      : `Сборки для ${game.name} с обходом ${game.anticheat} находятся на финальном тестировании. Подпишитесь, чтобы узнать о релизе первым.`}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-neutral-400">
+                    <span>Клиент: <strong class="text-white">${game.client}</strong></span>
+                    <span>•</span>
+                    <span>Доступно: <strong class="text-white">${pluralProducts(game.count)}</strong></span>
+                    ${game.count > 0 ? `<span>•</span><span>Цены: <strong class="text-white">от ${formatRub(game.minPrice)}</strong></span>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="pt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              ${game.count === 0 ? `
+                <div class="max-w-xl mx-auto text-center bg-[#141414] border border-white/10 rounded-2xl p-8 sm:p-10">
+                  <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center mx-auto mb-4 text-white">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <h2 class="font-display text-2xl font-bold text-white">Скоро в каталоге</h2>
+                  <p class="text-sm text-neutral-400 mt-2 leading-relaxed">
+                    Продукты для ${game.name} проходят закрытое тестирование против ${game.anticheat}. Нажмите кнопку ниже, чтобы получить уведомление о запуске.
+                  </p>
+                  <button type="button" onclick="showSystemToast('Вы подписаны на обновления по ${game.name}!')"
+                    class="btn-primary mt-6 px-6 py-3.5 rounded-xl font-bold text-sm cursor-pointer">
+                    Уведомить о появлении
+                  </button>
+                </div>
+              ` : `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+                    Продукты для ${game.name} <span class="text-neutral-500 text-lg">(${filteredProducts.length})</span>
+                  </h2>
+                  <div class="flex items-center gap-1.5 bg-[#141414] p-1 rounded-xl border border-white/15 self-start sm:self-auto">
+                    ${['Все', 'Undetected', 'On update'].map(st => `
+                      <button type="button" onclick="setStatusFilter('${st}')"
+                        class="filter-pill px-3 py-1.5 rounded-lg text-xs cursor-pointer ${state.statusFilter === st ? 'bg-white text-black font-bold' : 'text-neutral-400 hover:text-white font-semibold'}">${st}</button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                ${filteredProducts.length > 0 ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    ${filteredProducts.map(renderProductCard).join('')}
+                  </div>
+                ` : `
+                  <div class="text-center py-14 bg-[#141414] rounded-2xl border border-white/10">
+                    <p class="text-white font-bold">Нет продуктов со статусом «${state.statusFilter}»</p>
+                    <button type="button" onclick="setStatusFilter('Все')" class="btn-primary mt-3 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Показать все</button>
+                  </div>
+                `}
+              `}
+            </div>
+          </section>
+
+          <section class="pt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display text-xl font-bold text-white">Другие популярные игры</h3>
+                <button type="button" onclick="navigate('catalog')" class="text-xs font-semibold text-neutral-400 hover:text-white transition cursor-pointer">Все 43 игры →</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                ${otherPopular.map(og => `
+                  <button type="button" onclick="openCategory('${og.id}')"
+                    class="interactive-card p-4 rounded-2xl bg-[#141414] border border-white/10 text-left cursor-pointer group">
+                    <div class="font-display font-bold text-white text-sm sm:text-base truncate">${og.name}</div>
+                    <div class="text-xs text-neutral-400 mt-1">${pluralProducts(og.count)} • от ${formatRub(og.minPrice)}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderApp() {
+      const container = document.getElementById('appView');
+      if (!container) return;
+      if (state.view === 'home') container.innerHTML = renderHomeView();
+      else if (state.view === 'catalog') container.innerHTML = renderCatalogView();
+      else container.innerHTML = renderCategoryView();
+      updateNavHighlight();
+    }
+
+    // ================= 10. PRODUCT DETAIL MODAL =================
+    function openProductModal(productId) {
+      const product = getAllProducts().find(p => p.id === productId);
+      if (!product) return;
+      activeModalProduct = product;
+      activeModalPlan = Object.keys(product.prices)[0];
+      activeModalTab = 'features';
+      renderProductModal();
+      const modal = document.getElementById('productModal');
+      if (modal) modal.classList.add('is-open');
+      syncBodyScroll();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      if (modal) modal.classList.remove('is-open');
+      syncBodyScroll();
+    }
+
+    function selectModalPlan(plan) { activeModalPlan = plan; renderProductModal(); }
+    function selectModalTab(tab) { activeModalTab = tab; renderProductModal(); }
+
+    function renderProductModal() {
+      const p = activeModalProduct;
+      if (!p) return;
+      const game = p.gameId ? GAMES.find(g => g.id === p.gameId) : null;
+      const isUndetected = p.status === 'Undetected';
+      const currentPrice = p.prices[activeModalPlan];
+      const planEntries = Object.entries(p.prices);
+      const artHtml = p.gameId ? getGameArtwork(p.gameId) : getSpecialArtwork(p.motif || 'chip', p.id);
+      const badgeLabel = game ? game.name : (p.categoryLabel || 'MGSOFT');
+      const salesText = p.salesLabel ? p.salesLabel : `${new Intl.NumberFormat('ru-RU').format(p.sales)} продаж`;
+
+      let tabContentHtml = '';
+      if (activeModalTab === 'features') {
+        tabContentHtml = `
+          <div class="fade-in grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${Object.entries(p.features).map(([group, items]) => `
+              <div class="bg-[#141414] border border-white/10 rounded-xl p-3.5">
+                <div class="text-xs font-bold text-white uppercase tracking-wider mb-2">${group}</div>
+                <ul class="space-y-1.5">
+                  ${items.map(f => `<li class="flex items-start gap-2 text-xs text-neutral-300 leading-relaxed"><span class="text-white font-bold">•</span><span>${f}</span></li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeModalTab === 'reqs') {
+        tabContentHtml = `
+          <div class="fade-in grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-[#141414] border border-white/10 rounded-xl p-3"><span class="text-neutral-500 block text-xs">ОС</span><span class="text-white font-semibold">Windows 10 / 11 (21H2–24H2)</span></div>
+            <div class="bg-[#141414] border border-white/10 rounded-xl p-3"><span class="text-neutral-500 block text-xs">Процессор</span><span class="text-white font-semibold">Intel / AMD</span></div>
+            <div class="bg-[#141414] border border-white/10 rounded-xl p-3"><span class="text-neutral-500 block text-xs">Платформа / Тип</span><span class="text-white font-semibold">${game ? game.client : (p.categoryLabel || 'PC')}</span></div>
+            <div class="bg-[#141414] border border-white/10 rounded-xl p-3"><span class="text-neutral-500 block text-xs">Античиты</span><span class="text-white font-semibold">${p.anticheats ? p.anticheats.join(', ') : (game ? game.anticheat : 'Undetected')}</span></div>
+          </div>
+        `;
+      } else {
+        tabContentHtml = `
+          <ol class="fade-in space-y-3 text-xs sm:text-sm text-neutral-300">
+            <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-lg bg-white text-black text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span>Добавьте выбранный тариф в корзину и нажмите «Оплатить».</span></li>
+            <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-lg bg-white text-black text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span>Перейдите в чат Telegram к администратору <strong class="text-white">@mgsoft_support</strong> с вашим номером заказа <strong class="text-white">#MG-XXXXX</strong>.</span></li>
+            <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-lg bg-white text-black text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span>Оплатите заказ в рублях и получите ключ, лоадер и помощь с запуском 24/7.</span></li>
+          </ol>
+        `;
+      }
+
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="relative h-[140px] -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 mb-5 bg-[#090909] border-b border-white/15 overflow-hidden">
+          ${artHtml}
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/35"></div>
+          <div class="absolute bottom-3 left-6 sm:left-7 flex flex-wrap items-center gap-2 z-10">
+            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-lg bg-black/85 text-white border border-white/15">${badgeLabel}</span>
+            ${isUndetected
+              ? `<span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-white text-black"><span class="w-1.5 h-1.5 rounded-full bg-black pulse-ring"></span>Undetected</span>`
+              : `<span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-neutral-900 text-neutral-400 border border-neutral-700"><span class="w-1.5 h-1.5 rounded-full bg-neutral-500"></span>On update</span>`
+            }
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/85 text-neutral-200 border border-white/15">Stream Proof</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">${p.name}</h2>
+          <span class="text-xs text-white font-semibold">★ ${p.rating.toFixed(1)} <span class="text-neutral-400 font-normal">(${salesText})</span></span>
+        </div>
+        <p class="text-sm text-neutral-400 mt-2 leading-relaxed">${p.shortDesc}</p>
+
+        ${p.anticheats ? `
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            ${p.anticheats.map(ac => `<span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-black border border-white/20 text-neutral-200">${ac}</span>`).join('')}
+          </div>
+        ` : ''}
+
+        ${!isUndetected ? `<div class="mt-4 p-3 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-neutral-300">Продукт находится на плановом обновлении. Покупка временно приостановлена.</div>` : ''}
+
+        <div class="mt-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2.5">Выберите тариф</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-${Math.min(5, planEntries.length)} gap-2">
+            ${planEntries.map(([plan, price]) => {
+              const selected = plan === activeModalPlan;
+              return `
+                <button type="button" onclick="selectModalPlan('${plan}')"
+                  class="filter-pill p-2.5 rounded-xl border text-left cursor-pointer ${selected ? 'bg-white text-black border-white shadow-monoSm' : 'bg-black text-white border-white/15 hover:border-white/45'}">
+                  <div class="text-[11px] font-semibold ${selected ? 'text-neutral-700' : 'text-neutral-400'}">${plan}</div>
+                  <div class="text-sm font-extrabold mt-0.5">${formatRub(price)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" onclick="selectModalTab('features')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer ${activeModalTab === 'features' ? 'bg-white text-black border-white' : 'bg-black border-white/15 text-neutral-400 hover:text-white'}">Функционал</button>
+            <button type="button" onclick="selectModalTab('reqs')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer ${activeModalTab === 'reqs' ? 'bg-white text-black border-white' : 'bg-black border-white/15 text-neutral-400 hover:text-white'}">Системные требования</button>
+            <button type="button" onclick="selectModalTab('instruction')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer ${activeModalTab === 'instruction' ? 'bg-white text-black border-white' : 'bg-black border-white/15 text-neutral-400 hover:text-white'}">Инструкция</button>
+          </div>
+          <div class="bg-black border border-white/15 rounded-xl p-4">${tabContentHtml}</div>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-neutral-400 block">Итого (${activeModalPlan})</span>
+            <span class="font-display text-2xl font-bold text-white">${formatRub(currentPrice)}</span>
+          </div>
+          <div class="flex items-center gap-2.5 w-full sm:w-auto">
+            <button type="button" onclick="addFromModal(false)" ${!isUndetected ? 'disabled' : ''}
+              class="flex-1 sm:flex-none px-5 py-3 rounded-xl text-xs sm:text-sm font-bold ${isUndetected ? 'btn-secondary bg-black border border-white/25 text-white cursor-pointer' : 'bg-neutral-900 text-neutral-500 border border-neutral-800 cursor-not-allowed'}">
+              В корзину
+            </button>
+            <button type="button" onclick="addFromModal(true)" ${!isUndetected ? 'disabled' : ''}
+              class="flex-1 sm:flex-none px-6 py-3 rounded-xl text-xs sm:text-sm font-bold ${isUndetected ? 'btn-primary cursor-pointer' : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'}">
+              ${isUndetected ? 'Купить сейчас' : 'На обновлении'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= 11. CART & TELEGRAM PAYMENT MODAL =================
+    function quickAddToCart(productId) {
+      const product = getAllProducts().find(p => p.id === productId);
+      if (!product) return;
+      if (product.status !== 'Undetected') {
+        showSystemToast(`${product.name} временно на обновлении`);
+        return;
+      }
+      addToCart(product, Object.keys(product.prices)[0]);
+    }
+
+    function addFromModal(openDrawer) {
+      if (!activeModalProduct || activeModalProduct.status !== 'Undetected') return;
+      addToCart(activeModalProduct, activeModalPlan);
+      closeProductModal();
+      if (openDrawer) openCart();
+    }
+
+    function addToCart(product, plan) {
+      const existing = state.cart.find(item => item.productId === product.id && item.plan === plan);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ productId: product.id, name: product.name, plan, price: product.prices[plan], qty: 1 });
+      updateCartBadge(true);
+      showSystemToast(`Добавлено в корзину: ${product.name}`);
+    }
+
+    function updateQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      updateCartBadge(false);
+      renderCartDrawer();
+    }
+
+    function removeItem(index) {
+      state.cart.splice(index, 1);
+      updateCartBadge(false);
+      renderCartDrawer();
+    }
+
+    function updateCartBadge(animate) {
+      const total = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cartCountBadge');
+      const drawerBadge = document.getElementById('drawerCount');
+      if (badge) {
+        badge.textContent = total;
+        if (animate) {
+          badge.classList.remove('badge-pop');
+          void badge.offsetWidth;
+          badge.classList.add('badge-pop');
+        }
+      }
+      if (drawerBadge) drawerBadge.textContent = total;
+    }
+
+    function openCart() {
+      renderCartDrawer();
+      const overlay = document.getElementById('cartOverlay');
+      if (overlay) overlay.classList.add('is-open');
+      syncBodyScroll();
+    }
+
+    function closeCart() {
+      const overlay = document.getElementById('cartOverlay');
+      if (overlay) overlay.classList.remove('is-open');
+      syncBodyScroll();
+    }
+
+    function applyPromo() {
+      const inp = document.getElementById('promoInput');
+      const code = inp ? inp.value.trim().toUpperCase() : '';
+      if (code === 'MGSOFT10' || code === 'START10') {
+        state.promoApplied = true;
+        state.promoCode = code;
+        showSystemToast(`Промокод ${code} применён (−10%)!`);
+      } else {
+        state.promoApplied = false;
+        state.promoCode = '';
+        showSystemToast('Неверный промокод. Используйте MGSOFT10 или START10');
+      }
+      renderCartDrawer();
+    }
+
+    function setPaymentMethod(method) {
+      state.paymentMethod = method;
+      renderCartDrawer();
+    }
+
+    function getTelegramPaymentMessage() {
+      const itemsList = state.lastOrderItems.map(i => `${i.name} (${i.plan}) ×${i.qty}`).join(', ');
+      const contactPart = state.contact ? ` Мой контакт: ${state.contact}.` : '';
+      return `Здравствуйте! Хочу оплатить заказ ${state.lastOrderNumber}. Товары: ${itemsList}. Способ оплаты: ${state.lastPaymentLabel}. Сумма к оплате: ${formatRub(state.lastOrderTotal)}.${contactPart}`;
+    }
+
+    function getTelegramPaymentUrl() {
+      return `https://t.me/mgsoft_support?text=${encodeURIComponent(getTelegramPaymentMessage())}`;
+    }
+
+    // Triggered when buyer clicks "Оплатить • [сумма] ₽" in the cart
+    function processCheckout() {
+      if (state.cart.length === 0) return;
+      const contactInput = document.getElementById('contactInput');
+      state.contact = contactInput ? contactInput.value.trim() : '';
+
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = state.promoApplied ? subtotal * 0.1 : 0;
+      const total = subtotal - discount;
+
+      state.lastOrderNumber = generateOrderNumber();
+      state.lastOrderItems = state.cart.map(item => ({ name: item.name, plan: item.plan, qty: item.qty, price: item.price }));
+      state.lastOrderTotal = total;
+      state.lastPaymentLabel = paymentMethodLabel(state.paymentMethod);
+      state.orderConfirmInput = '';
+
+      closeCart();
+      openTelegramPayModal();
+    }
+
+    function openTelegramPayModal() {
+      renderTelegramPayModal();
+      const modal = document.getElementById('telegramPayModal');
+      if (modal) modal.classList.add('is-open');
+      syncBodyScroll();
+    }
+
+    function closeTelegramPayModal() {
+      const modal = document.getElementById('telegramPayModal');
+      if (modal) modal.classList.remove('is-open');
+      syncBodyScroll();
+    }
+
+    function backToCartFromModal() {
+      closeTelegramPayModal();
+      openCart();
+    }
+
+    function startNewOrderFromModal() {
+      state.cart = [];
+      state.promoApplied = false;
+      state.promoCode = '';
+      state.orderConfirmInput = '';
+      updateCartBadge(false);
+      closeTelegramPayModal();
+      showSystemToast('Корзина очищена. Можете оформить новый заказ');
+    }
+
+    function handleOrderConfirmInput(val) {
+      state.orderConfirmInput = val;
+      const normalized = val.trim().toUpperCase();
+      const expected = state.lastOrderNumber.toUpperCase();
+      const isConfirmed = normalized === expected;
+      const statusEl = document.getElementById('orderConfirmStatus');
+
+      if (!statusEl) return;
+      if (isConfirmed) {
+        statusEl.className = 'text-xs font-bold text-white mt-2 flex items-center gap-1.5';
+        statusEl.innerHTML = `<svg class="w-4 h-4 shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Номер заказа ${state.lastOrderNumber} подтверждён!</span>`;
+      } else if (val.trim().length > 0 && !val.trim().startsWith('#')) {
+        statusEl.className = 'text-xs text-neutral-300 mt-2';
+        statusEl.textContent = `Номер должен начинаться с символа # (например, ${state.lastOrderNumber})`;
+      } else {
+        statusEl.className = 'text-xs text-neutral-400 mt-2';
+        statusEl.textContent = `Подсказка: введите ${state.lastOrderNumber} или нажмите «Вставить» справа`;
+      }
+    }
+
+    function fillOrderNumberInput() {
+      const inp = document.getElementById('orderConfirmField');
+      if (inp) {
+        inp.value = state.lastOrderNumber;
+        handleOrderConfirmInput(state.lastOrderNumber);
+      }
+    }
+
+    function copyAdminMessage() {
+      copyText(getTelegramPaymentMessage(), 'Текст заказа для чата скопирован!');
+    }
+
+    function renderTelegramPayModal() {
+      const container = document.getElementById('telegramPayModalContent');
+      if (!container) return;
+      const tgUrl = getTelegramPaymentUrl();
+      const isConfirmed = state.orderConfirmInput.trim().toUpperCase() === state.lastOrderNumber.toUpperCase();
+
+      container.innerHTML = `
+        <div class="fade-in space-y-5">
+          <!-- Header with Telegram Icon -->
+          <div class="text-center pt-1">
+            <div class="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center mx-auto mb-4 shadow-monoGlow">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">Перейдите в чат Telegram для оплаты</h3>
+            <p class="text-xs sm:text-sm text-neutral-400 mt-2.5 leading-relaxed">
+              Для завершения оплаты в рублях и получения товара напишите администратору в Telegram — он отправит реквизиты и выдаст ключ сразу после перевода.
+            </p>
+          </div>
+
+          <!-- Order Details Card -->
+          <div class="bg-[#141414] border border-white/20 rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <!-- Order Number -->
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-neutral-400">Номер заказа</div>
+                <div class="font-mono text-xl sm:text-2xl font-black tracking-wider text-white select-all mt-0.5">${state.lastOrderNumber}</div>
+              </div>
+              <button type="button" onclick="copyText('${state.lastOrderNumber}', 'Номер заказа ${state.lastOrderNumber} скопирован!')"
+                class="btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Копировать</span>
+              </button>
+            </div>
+
+            <!-- Admin Username -->
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Администратор Telegram</div>
+                <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5 select-all">@mgsoft_support</div>
+              </div>
+              <button type="button" onclick="copyText('@mgsoft_support', 'Юзернейм @mgsoft_support скопирован!')"
+                class="btn-secondary px-3 py-1.5 rounded-xl bg-black text-white border border-white/20 text-xs font-bold cursor-pointer shrink-0">
+                Копировать
+              </button>
+            </div>
+
+            <!-- Items List -->
+            <div class="space-y-2 text-xs">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Список товаров</div>
+              ${state.lastOrderItems.map(i => `
+                <div class="flex items-center justify-between gap-2 text-neutral-200">
+                  <span class="truncate">${i.name} <span class="text-neutral-400">(${i.plan})</span></span>
+                  <span class="font-bold text-white shrink-0">×${i.qty} • ${formatRub(i.price * i.qty)}</span>
+                </div>
+              `).join('')}
+
+              <div class="pt-2.5 mt-2.5 border-t border-white/10 flex items-center justify-between text-neutral-400">
+                <span>Выбранный способ оплаты:</span>
+                <span class="font-bold text-white">${state.lastPaymentLabel}</span>
+              </div>
+              <div class="flex items-center justify-between text-base font-bold text-white pt-0.5">
+                <span>Итоговая сумма:</span>
+                <span class="font-display text-xl">${formatRub(state.lastOrderTotal)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA Button to Telegram Chat -->
+          <a href="${tgUrl}" target="_blank" rel="noopener noreferrer"
+            class="btn-primary w-full py-4 px-5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer text-center shadow-monoGlow">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            <span>Перейти в чат Telegram (@mgsoft_support)</span>
+          </a>
+
+          <!-- Order Number Confirmation & Copy Text -->
+          <div class="bg-[#141414] border border-white/15 rounded-2xl p-4 space-y-3">
+            <label for="orderConfirmField" class="block text-xs font-bold text-white">
+              Подтвердите номер заказа (введите ${state.lastOrderNumber})
+            </label>
+            <div class="flex gap-2">
+              <input id="orderConfirmField" type="text" value="${state.orderConfirmInput}"
+                oninput="handleOrderConfirmInput(this.value)"
+                placeholder="${state.lastOrderNumber}"
+                class="flex-1 bg-black border border-white/25 focus:border-white rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-white placeholder-neutral-600 outline-none uppercase transition" />
+              <button type="button" onclick="fillOrderNumberInput()"
+                class="btn-secondary px-3 py-2.5 rounded-xl bg-black border border-white/20 text-xs font-bold text-white cursor-pointer shrink-0">
+                Вставить
+              </button>
+            </div>
+            <div id="orderConfirmStatus" class="${isConfirmed ? 'text-xs font-bold text-white mt-2 flex items-center gap-1.5' : 'text-xs text-neutral-400 mt-2'}">
+              ${isConfirmed
+                ? `<svg class="w-4 h-4 shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Номер заказа ${state.lastOrderNumber} подтверждён!</span>`
+                : `Подсказка: введите ${state.lastOrderNumber} или нажмите «Вставить» справа`}
+            </div>
+
+            <button type="button" onclick="copyAdminMessage()"
+              class="btn-secondary w-full py-2.5 px-4 rounded-xl bg-black text-white border border-white/25 text-xs font-bold cursor-pointer">
+              Скопировать текст заказа для чата
+            </button>
+          </div>
+
+          <!-- Bottom Navigation Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="backToCartFromModal()"
+              class="btn-secondary py-3 px-3 rounded-xl bg-[#141414] text-white border border-white/15 text-xs font-bold cursor-pointer">
+              ← Вернуться в корзину
+            </button>
+            <button type="button" onclick="startNewOrderFromModal()"
+              class="btn-secondary py-3 px-3 rounded-xl bg-[#141414] text-neutral-300 border border-white/15 text-xs font-bold cursor-pointer">
+              Оформить новый заказ
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cartBody');
+      if (!body) return;
+
+      if (state.cart.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-black border border-white/15 flex items-center justify-center mx-auto text-neutral-500">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <p class="text-base font-bold text-white">Корзина пуста</p>
+            <p class="text-xs text-neutral-400">Добавьте игру, спуфер или DMA из каталога MGSOFT</p>
+            <button type="button" onclick="closeCart()" class="btn-primary mt-2 px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Перейти в каталог</button>
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = state.promoApplied ? subtotal * 0.1 : 0;
+      const total = subtotal - discount;
+
+      body.innerHTML = `
+        <div class="space-y-3">
+          ${state.cart.map((item, idx) => `
+            <div class="bg-black border border-white/15 rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">${item.name}</div>
+                <div class="text-xs text-neutral-400 mt-0.5">${item.plan} • ${formatRub(item.price)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="updateQty(${idx}, -1)" class="btn-secondary w-7 h-7 rounded-lg bg-[#141414] border border-white/15 text-white text-xs font-bold cursor-pointer">−</button>
+                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="updateQty(${idx}, 1)" class="btn-secondary w-7 h-7 rounded-lg bg-[#141414] border border-white/15 text-white text-xs font-bold cursor-pointer">+</button>
+                <button type="button" onclick="removeItem(${idx})" aria-label="Удалить" class="ml-1 text-neutral-500 hover:text-white transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Promo Code -->
+        <div class="bg-black border border-white/15 rounded-xl p-3.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Промокод</label>
+          <div class="flex gap-2">
+            <input id="promoInput" type="text" value="${state.promoCode}" placeholder="MGSOFT10 или START10"
+              class="flex-1 bg-[#141414] border border-white/15 focus:border-white rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 outline-none uppercase transition" />
+            <button type="button" onclick="applyPromo()" class="btn-secondary px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-white cursor-pointer">Применить</button>
+          </div>
+          ${state.promoApplied ? `<p class="text-[11px] font-semibold text-white mt-2">✓ Промокод ${state.promoCode} активен (−10%)</p>` : ''}
+        </div>
+
+        <!-- Payment Method -->
+        <div class="bg-black border border-white/15 rounded-xl p-3.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Способ оплаты (₽)</label>
+          <div class="grid grid-cols-3 gap-2">
+            ${[
+              { id: 'sbp', label: 'СБП (0%)' },
+              { id: 'card', label: 'Карта РФ' },
+              { id: 'yoomoney', label: 'ЮMoney' }
+            ].map(pm => `
+              <button type="button" onclick="setPaymentMethod('${pm.id}')"
+                class="filter-pill py-2 px-2 rounded-xl text-xs font-bold border cursor-pointer ${
+                  state.paymentMethod === pm.id ? 'bg-white text-black border-white shadow-monoSm' : 'bg-[#141414] text-neutral-300 border-white/15 hover:border-white/45'
+                }">
+                ${pm.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="bg-black border border-white/15 rounded-xl p-3.5">
+          <label for="contactInput" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Ваш Telegram (необязательно)</label>
+          <input id="contactInput" type="text" value="${state.contact}" placeholder="@username"
+            class="w-full bg-[#141414] border border-white/15 focus:border-white rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 outline-none transition" />
+        </div>
+
+        <!-- Summary & Pay -->
+        <div class="pt-3 border-t border-white/15 space-y-2 text-xs">
+          <div class="flex justify-between text-neutral-400"><span>Сумма</span><span>${formatRub(subtotal)}</span></div>
+          ${state.promoApplied ? `<div class="flex justify-between text-white font-semibold"><span>Скидка (−10%)</span><span>−${formatRub(discount)}</span></div>` : ''}
+          <div class="flex justify-between text-base font-bold text-white pt-1">
+            <span>К оплате</span>
+            <span class="font-display text-lg">${formatRub(total)}</span>
+          </div>
+          <button type="button" onclick="processCheckout()"
+            class="btn-primary w-full mt-3 py-3.5 rounded-xl font-extrabold text-sm cursor-pointer">
+            Оплатить • ${formatRub(total)}
+          </button>
+        </div>
+      `;
+    }
+
+    // ================= 12. LIVE PURCHASE TOAST & GLOBAL EVENTS =================
+    function showNextPurchaseToast() {
+      const toast = document.getElementById('purchaseToast');
+      const text = document.getElementById('purchaseToastText');
+      const time = document.getElementById('purchaseToastTime');
+      if (!toast || !text || !time) return;
+
+      const item = LIVE_PURCHASES[purchaseIdx % LIVE_PURCHASES.length];
+      purchaseIdx++;
+      text.innerHTML = `Покупатель из <strong class="text-white">${item.city}</strong> приобрёл <strong class="text-white">${item.product}</strong>`;
+      time.textContent = item.time;
+      toast.classList.add('is-visible');
+
+      clearTimeout(purchaseToastTimer);
+      purchaseToastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 5200);
+    }
+
+    function dismissPurchaseToast() {
+      const toast = document.getElementById('purchaseToast');
+      if (toast) toast.classList.remove('is-visible');
+    }
+
+    // Global Escape & outside-click listeners
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTelegramPayModal();
+        closeProductModal();
+        closeCart();
+        closeSearchDropdown();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const sc = document.getElementById('searchContainer');
+      if (sc && !sc.contains(e.target)) {
+        closeSearchDropdown();
+      }
+    });
+
+    // ================= INIT =================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+      updateCartBadge(false);
+      setTimeout(() => {
+        showNextPurchaseToast();
+        setInterval(showNextPurchaseToast, 14000);
+      }, 4500);
+    });
+  </script>
+</body>
+</html>
